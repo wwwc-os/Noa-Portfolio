@@ -1,0 +1,2545 @@
+<!doctype html>
+<html lang="zh-CN" class="intro opening">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="个人作品集，包含个人介绍、设计作品与视频作品。">
+  <title>个人作品集 · 设计与影像</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0E11'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='17' fill='%23EEF4F6'%3EP.%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @font-face { font-family: Newsreader; src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjA.woff2) format('woff2'); font-weight: 300 500; font-display: swap; }
+    @font-face { font-family: 'Geist Mono'; src: url(https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: Geist; src: url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --u: calc(min(100vw, 160svh) / 1440);
+      --nav: calc(92 * var(--u));
+      --paper: #0a0e11;
+      --paper-deep: #111920;
+      --surface: #141c22;
+      --ink: #eef4f6;
+      --ink-soft: #9fb4bf;
+      --ink-muted: #647c8a;
+      --line: rgb(238 244 246 / .14);
+      --accent: #3aa8d0;
+      --button: #1e86ac;
+      --aqua: #9ed8e4;
+      --night: #05090c;
+      --sky-ink: #0e2a3b;
+      --cjk-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --serif: Newsreader, Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+      --mono: 'Geist Mono', ui-monospace, var(--cjk-sans);
+      --sans: Geist, var(--cjk-sans);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body.on-home { height: 100svh; overflow: hidden; overscroll-behavior: none; }
+    body::before { content: ''; position: fixed; inset: -50%; pointer-events: none; background-image: var(--grain); opacity: .045; mix-blend-mode: screen; z-index: 200; }
+    h1, p, dl, dd { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--aqua); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .site-nav { position: relative; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: var(--nav); padding: 0 calc(46 * var(--u)) 0 calc(45 * var(--u)); }
+    .wordmark { display: inline-flex; align-items: baseline; font: 400 calc(40 * var(--u))/1 var(--serif); letter-spacing: -.02em; white-space: nowrap; }
+    .wordmark span { display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: calc(10 * var(--u)); font: 400 calc(13 * var(--u))/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .nav-links a { position: relative; padding: 3px 0; }
+    .nav-links a::after { content: ''; position: absolute; inset: auto 0 0; height: 1.5px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
+    .nav-links a:is(:hover, [aria-current='page']) { color: var(--ink); }
+    .nav-links a:is(:hover, [aria-current='page'])::after { transform: scaleX(1); }
+    .nav-links > span { color: var(--ink-muted); }
+    .wm-rest, .nav-links { transition: opacity .9s var(--ease); }
+    .intro .wm-first, .intro .wm-rest, .intro .nav-links { opacity: 0; }
+
+    .view.view-fade { animation: view-in .6s var(--ease) both; }
+    @keyframes view-in { from { opacity: 0; } to { opacity: 1; } }
+    .view-slide .world-frame { animation: section-arrive .58s var(--ease) both; }
+    .view-slide .home-top { animation: view-in .36s var(--ease) both; }
+    @keyframes section-arrive { from { opacity: .36; transform: translate3d(0, var(--section-offset, 0), 0); } to { opacity: 1; transform: none; } }
+    .section-navigation {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      pointer-events: none;
+    }
+    .opening .section-navigation { display: none; }
+    .section-step { position: absolute; left: 50%; display: grid; place-items: center; width: 44px; min-height: 44px; border-radius: 10px; color: var(--ink); transform: translateX(-50%); pointer-events: auto; touch-action: none; }
+    .section-step[data-step='up'] { top: 6px; }
+    .section-step[data-step='down'] { bottom: 6px; }
+    .section-step:focus-visible { outline-offset: -3px; }
+    .section-step-icon { width: 13px; height: 13px; border-top: 2.5px solid currentColor; border-left: 2.5px solid currentColor; filter: drop-shadow(0 1px 2px rgb(5 14 24 / .7)); opacity: .54; transform: translateY(2px) rotate(45deg); animation: section-step-glow 3.6s ease-in-out infinite; }
+    .section-step[data-step='down'] .section-step-icon { transform: translateY(-2px) rotate(225deg); }
+    @keyframes section-step-glow { 0%, 100% { opacity: .42; } 50% { opacity: .72; } }
+    .section-step:is(:hover, :focus-visible) .section-step-icon { opacity: 1; animation: none; }
+    .section-step-label { position: absolute; left: 50%; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: 500 12px/1.35 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-50%); transition: opacity .2s var(--ease); }
+    .section-step[data-step='up'] .section-step-label { top: 100%; }
+    .section-step[data-step='down'] .section-step-label { bottom: 100%; }
+    .section-step:is(:hover, :focus-visible) .section-step-label { opacity: 1; }
+    .view h1[tabindex='-1']:focus { outline: none; }
+    .home { display: flex; flex-direction: column; height: calc(100svh - var(--nav)); }
+    .home-top { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: end; padding: 8px clamp(20px, 3.2vw, 50px) 22px; }
+    .opening .home .home-top { visibility: hidden; }
+    .sentence { font: 400 clamp(38px, 5.1vw, 72px)/1.13 var(--serif); letter-spacing: -.035em; }
+    .mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .08em 0; margin: -.08em 0; }
+    .mask > span { display: inline-block; transform: translateY(110%); transition: transform .8s var(--ease) var(--delay, 0s); }
+    .entered .sentence .mask > span { transform: translateY(0); }
+    .video-index, .video-instructions { opacity: 0; transform: translateY(8px); transition: opacity .65s var(--ease) .25s, transform .65s var(--ease) .25s; }
+    .entered :is(.video-index, .video-instructions) { opacity: 1; transform: none; }
+    .video-instructions, .video-count { color: var(--ink-soft); font: 400 13px/1.6 var(--sans); }
+    .video-instructions { margin-top: 9px; }
+    .video-index { display: grid; gap: 8px; justify-items: end; }
+    .portfolio-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .portfolio-filters a { display: flex; min-height: 40px; align-items: center; justify-content: center; padding: 5px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); font: 500 13px/1.3 var(--sans); white-space: nowrap; transition: background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease); }
+    .portfolio-filters a:is(:hover, :focus-visible) { border-color: var(--aqua); color: var(--ink); }
+    .portfolio-filters a[aria-current='true'] { border-color: var(--aqua); background: var(--aqua); color: var(--sky-ink); }
+    .video-empty { position: absolute; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 10px; background: linear-gradient(rgb(5 9 12 / .14), rgb(5 9 12 / .58)); text-align: center; }
+    .video-empty h2 { margin: 0; font: 400 clamp(25px, 4vw, 52px)/1.2 var(--serif); }
+    .video-empty p { color: var(--ink); font-size: 14px; }
+
+    [data-world='build'] { --world: #3aa8d0; --on: #04121a; }
+    [data-world='brand'] { --world: #eef4f6; --on: #0a0e11; }
+    [data-world='learn'] { --world: #9ed8e4; --on: #0e2a3b; }
+    .world-frame { --radius: calc(22 * var(--u)); position: relative; flex: 1; min-height: 0; margin: 0 calc(16 * var(--u)) calc(22 * var(--u)); border-radius: var(--radius); clip-path: inset(0 round var(--radius)); background: var(--paper-deep); isolation: isolate; transition: clip-path 1.1s cubic-bezier(.5, 0, .1, 1); }
+    .world-frame.open { clip-path: inset(var(--ft, -100vh) var(--fr, -100vw) var(--fb, -100vh) var(--fl, -100vw) round 0px); }
+    .world-frame.entering { z-index: 101; background: transparent; }
+    .world-frame:not(.entering) { overflow: hidden; }
+    .scene, .pt-layer, .motes, .mist { position: absolute; pointer-events: none; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); }
+    .scene { inset: -4%; z-index: 0; background: linear-gradient(#acd1dd, #e0e9d9 32%, #7caeb0 53%, #15505f); }
+    .scene img, .scene video, .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scene img, .scene video { object-position: 50% 62%; }
+    .scene video { opacity: 0; transition: opacity .8s var(--ease); }
+    video.is-playing { opacity: 1; }
+    .scene::after { content: ''; position: absolute; inset: -4%; opacity: .07; background-image: var(--grain); animation: grain .9s steps(5) infinite; }
+    @keyframes grain { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-1%, -2%); } 80% { transform: translate(3%, 1%); } }
+    .world-frame .scene, .world-frame .pt-layer, .world-frame .motes { opacity: 0; transition: opacity .9s var(--ease); }
+    .revealed .world-frame :is(.scene, .pt-layer, .motes) { opacity: 1; }
+    .pt-layer, .motes { inset: 0; }
+    .pt-back { z-index: 1; }
+    .pt-front, .mist { z-index: 3; }
+    .motes { z-index: 4; }
+    .petal, .mote { position: absolute; animation-duration: var(--duration); animation-delay: var(--wait); animation-iteration-count: infinite; }
+    .petal { border-radius: 80% 0; box-shadow: 0 1px 3px rgb(14 42 59 / .18); opacity: .85; animation-name: petal; animation-timing-function: linear; }
+    .petal.mirror { animation-name: petal-mirror; }
+    @keyframes petal { 0% { opacity: 0; transform: translate(-6vw,-12vh) rotate(0); } 8%, 92% { opacity: .85; } 50% { transform: translate(14vw,18vh) rotate(260deg); } 100% { opacity: 0; transform: translate(34vw,46vh) rotate(540deg); } }
+    @keyframes petal-mirror { 0% { opacity: 0; transform: translate(6vw,-12vh) rotate(0); } 8%, 92% { opacity: .85; } 50% { transform: translate(-12vw,16vh) rotate(-240deg); } 100% { opacity: 0; transform: translate(-28vw,44vh) rotate(-500deg); } }
+    .mote { border-radius: 50%; background: radial-gradient(#fffffff2, #bfeaf3 45%, transparent 70%); animation-name: mote; animation-timing-function: ease-in-out; }
+    @keyframes mote { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: .9; } 50% { opacity: .55; transform: translate(14px,-9vh) scale(1); } 80% { opacity: .85; } 100% { opacity: 0; transform: translate(-6px,-20vh) scale(.7); } }
+    .mist { inset: auto -6% -4%; height: 46%; opacity: 0; transform: translate3d(var(--px, 0px), calc(18% + var(--py, 0px)), 0); transition: opacity .9s var(--ease), transform 1.6s var(--ease); background: radial-gradient(60% 70% at 18% 100%, rgb(250 252 253 / .78), transparent 70%), radial-gradient(55% 60% at 82% 100%, rgb(250 252 253 / .7), transparent 72%), linear-gradient(to top, rgb(246 250 251 / .55), transparent 75%); }
+    .revealed .mist { opacity: .92; transform: translate3d(var(--px, 0px), var(--py, 0px), 0); }
+    .motion-ready .mist { transition: none; }
+
+    .wall { position: absolute; inset: 0; z-index: 2; cursor: grab; touch-action: pinch-zoom; user-select: none; }
+    .wall.dragging, .wall.dragging .ring-card { cursor: grabbing; }
+    .wall:not(.interactive) { pointer-events: none; }
+    .lens { position: absolute; inset: -100vh 0; pointer-events: none; }
+    .ring { position: absolute; inset: 50% auto auto 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translate(var(--intro-x, 0px), var(--intro-offset, 0px)) rotateZ(var(--intro-roll, 0deg)) rotateX(var(--intro-tilt, 0deg)) scale3d(var(--intro-scale, 1), var(--intro-scale, 1), var(--intro-sz, 1)); }
+    .ring-card { position: absolute; top: -80px; left: calc(var(--width) / -2); display: block; width: var(--width); height: 160px; padding: 0; border: 0; background: transparent; text-align: left; transform-style: preserve-3d; opacity: 0; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+    .interactive .ring-card { pointer-events: auto; }
+    .tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .card-frame { position: absolute; inset: -9px; border: 3px solid var(--world); border-radius: 24px; box-shadow: 0 40px 80px -30px var(--world); clip-path: inset(0 100% 0 0 round 24px); transition: clip-path .55s var(--ease); backface-visibility: hidden; }
+    .face { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; backface-visibility: hidden; background: linear-gradient(135deg, var(--sky-ink), var(--surface)); box-shadow: 0 18px 36px -24px rgb(0 0 0 / .45); -webkit-box-reflect: below 10px linear-gradient(transparent 52%, rgb(255 255 255 / .32)); }
+    .ring-card.flipped .face, .ring-card.flipped .card-frame { transform: rotateY(180deg); }
+    .ring-card.is-portrait .face img { object-fit: contain; }
+    .chip { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 99px; background: rgb(0 0 0 / .45); color: white; font: 400 13px/1 var(--mono); transition: opacity .3s; }
+    .chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--world); }
+    .card-label { position: absolute; inset: auto 12px 12px; display: flex; align-items: center; gap: 9px; border-radius: 12px; padding: 11px 14px; color: var(--on); background: var(--world); clip-path: inset(0 100% 0 0 round 12px); transition: clip-path .5s var(--ease) 50ms; }
+    .card-kind { font: 500 12px/1 var(--mono); letter-spacing: .12em; }
+    .card-title { font: 400 22px/1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-open { margin-left: auto; font-size: 19px; line-height: 1; transform: scale(.7); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .15s; }
+    .ring-card:is(:hover, :focus-visible) .card-frame, .ring-card:is(:hover, :focus-visible) .card-label { clip-path: inset(0 round 12px); }
+    .ring-card:is(:hover, :focus-visible) .card-frame { clip-path: inset(0 round 24px); }
+    .ring-card:is(:hover, :focus-visible) .chip { opacity: 0; }
+    .ring-card:is(:hover, :focus-visible) .card-open { transform: none; }
+    .shade { position: absolute; inset: 0; pointer-events: none; background: var(--paper); opacity: 0; transition: opacity .5s var(--ease); }
+    .ring-card.is-muted .shade { opacity: .6; }
+    .ring-card.is-placeholder .face, .preview.is-placeholder .preview-media, .project-dialog.is-placeholder .project-media {
+      background: #08090b;
+      box-shadow: inset 0 0 0 1.5px #45525a;
+    }
+    .ring-card.is-placeholder .chip { color: var(--ink-soft); }
+    .intro .ring-card .face { backface-visibility: visible; }
+    .intro .ring-card.is-placeholder .face { box-shadow: inset 0 0 0 4px #869da9; }
+    .project-dialog { width: min(900px, calc(100% - 32px)); max-width: none; max-height: calc(100svh - 32px); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 100px rgb(0 0 0 / .55); }
+    .project-dialog::backdrop { background: rgb(5 9 12 / .76); backdrop-filter: blur(6px); }
+    .project-dialog.is-portrait { width: min(620px, calc(100% - 32px)); }
+    .project-dialog[open] { animation: view-in .3s var(--ease) both; }
+    .project-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(15px, 3vw, 26px); }
+    .project-kind { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--ink-soft); font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .project-kind::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--world); }
+    .project-title { margin: 0; font: 400 clamp(28px, 4vw, 48px)/1.05 var(--serif); letter-spacing: -.02em; }
+    .project-close { display: grid; flex: 0 0 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; font: 400 25px/1 var(--sans); }
+    .project-close:hover { background: var(--paper); }
+    .project-media { position: relative; width: 100%; aspect-ratio: var(--project-ratio, 16 / 9); max-height: 56svh; background: var(--night); }
+    .project-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .transport { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--surface); color:var(--ink); }
+    .transport button { display:grid; place-items:center; flex:0 0 32px; height:40px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
+    .transport button:hover { color:var(--aqua); }
+    .transport button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+    .transport [data-play] path:first-child { fill:currentColor; }
+    .transport [data-play] path:last-child { stroke-width:4; }
+    .transport button path:last-child, .transport button.is-active path:first-child { display:none; }
+    .transport button.is-active path:last-child { display:inline; }
+    .transport output { white-space:nowrap; }
+    @media (max-width:480px) { .transport { gap:4px; padding-inline:4px; } }
+    .transport input {
+      --played: 0%; --rail: #435158;
+      appearance: none; flex: 1; min-width: 24px; height: 32px;
+      padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer;
+    }
+    .transport input::-webkit-slider-runnable-track {
+      height: 3px; border-radius: 8px;
+      background: linear-gradient(to right, var(--aqua) var(--played), var(--rail) var(--played));
+    }
+    .transport input::-webkit-slider-thumb {
+      appearance: none; width: 9px; height: 9px; margin-top: -3px;
+      border: 0; border-radius: 50%; background: var(--aqua);
+    }
+    .transport input::-moz-range-track { height: 3px; border-radius: 8px; background: var(--rail); }
+    .transport input::-moz-range-progress { height: 3px; border-radius: 8px; background: var(--aqua); }
+    .transport input::-moz-range-thumb { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--aqua); }
+    .transport input:focus-visible { outline: none; }
+    .transport input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--aqua); }
+    .transport input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--aqua); }
+    .transport output { font-variant-numeric:tabular-nums; font-size:12px; }
+    .project-playback:fullscreen { display:flex; flex-direction:column; background:var(--night); }
+    .project-playback:fullscreen .project-media { flex:1; min-height:0; max-height:none; }
+    .project-playback:fullscreen .project-video-source { display:none; }
+    .ring-card:is([data-category="commercial"],[data-category="drama"]) .face { background:var(--surface); -webkit-box-reflect:none; }
+    .project-video-source { display: flex; justify-content: flex-end; padding: 8px clamp(15px, 3vw, 26px); }
+    .project-video-source a { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); font: 500 13px/1.4 var(--sans); }
+    .project-video-source a:is(:hover, :focus-visible) { border-color: var(--aqua); color: var(--ink); }
+    .project-dialog.has-artwork .project-head { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .project-artwork { display: grid; gap: clamp(8px, 1.5vw, 14px); padding: clamp(8px, 1.8vw, 18px); }
+    .project-artwork img { display: block; width: 100%; height: auto; aspect-ratio: var(--project-ratio, 16 / 9); object-fit: contain; border-radius: 8px; background: var(--night); }
+    .project-artwork img.poster-banner { grid-column: 1 / -1; aspect-ratio: auto; }
+    .project-artwork.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 760px) {
+      .project-artwork.is-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .project-placeholder-details { display: grid; gap: 7px; padding: clamp(14px, 3vw, 26px); color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+
+    .project-chapters { display: flex; gap: 8px; padding: 12px clamp(12px, 3vw, 26px); }
+    .project-chapter { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--ink-soft); font: 500 14px/1 var(--sans); }
+    .project-chapter:hover { color: var(--ink); border-color: var(--world); }
+    .project-chapter[aria-current='true'] { background: var(--world); color: var(--on); border-color: var(--world); }
+
+    .project-tabs { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: clamp(12px, 3vw, 26px); border-block: 1px solid var(--line); background: var(--surface); }
+    .project-tab { position: relative; min-height: 48px; padding: 8px 2px; border: 0; background: transparent; color: var(--ink-soft); font: 500 clamp(12px, 3.5vw, 15px)/1.4 var(--sans); white-space: nowrap; }
+    .project-tab:hover, .project-tab[aria-selected='true'] { color: var(--ink); background: rgb(238 244 246 / .04); }
+    .project-tab[aria-selected='true']::after { position: absolute; inset: auto 16% 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--world, var(--aqua)); content: ''; }
+    .project-tab:focus-visible, .project-panel:focus-visible { outline-offset: -4px; }
+    .project-panel { min-height: 64px; padding: clamp(14px, 3vw, 26px); }
+    .project-empty { color: var(--ink-soft); font: 400 14px/1.6 var(--sans); }
+    .project-description { max-width: 62ch; font: 400 16px/1.7 var(--sans); white-space: pre-line; }
+    .project-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 18px); }
+    .project-asset { margin: 0; }
+    .project-asset img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-deep); }
+    .project-asset figcaption { margin-top: 7px; color: var(--ink-soft); font: 400 13px/1.5 var(--sans); }
+    @media (max-width: 560px) { .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .preview-anchor { position: fixed; top: 0; left: 0; z-index: 70; pointer-events: none; }
+    .preview { width: min(260px, calc(100vw - 24px)); overflow: hidden; border-radius: 16px; background: var(--surface); box-shadow: 0 30px 60px -28px #000, 0 0 0 1px rgb(238 244 246 / .1); opacity: 0; transform: scale(.85); transition: opacity .25s, transform .35s var(--ease); }
+    .preview.visible { opacity: 1; transform: scale(1); }
+    .preview-media { position: relative; height: 146px; background: center / cover no-repeat var(--paper-deep); }
+    .preview-meta { padding: 12px 14px 14px; font: 400 12px/1.5 var(--sans); color: var(--ink-soft); }
+    .preview-kicker { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: var(--ink); font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .preview-kicker::before { content: ''; flex: 0 0 8px; height: 8px; background: var(--world); }
+    .build { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); }
+    .build-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .68fr) minmax(0, 1.42fr);
+      column-gap: clamp(36px, 6vw, 106px);
+      align-items: center;
+      min-height: clamp(520px, 72svh, 740px);
+      padding: clamp(34px, 5.3vw, 85px);
+      padding-block-end: clamp(60px, 5.3vw, 85px);
+      border: 1px solid var(--line);
+      background: #10191f;
+    }
+    .build-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgb(9 21 29 / .64), rgb(16 25 31 / .92) 36%, #10191f 53%),
+                  linear-gradient(0deg, rgb(4 16 22 / .45), transparent 72%);
+    }
+    .build-panel .scene { right: 47%; background: linear-gradient(#819fa9, #a6bdb8 35%, #527f8f 62%, #1b414d); }
+    .build-panel .scene :is(img, video) { object-position: 48% 65%; }
+    .profile-identity, .profile-experience { position: relative; z-index: 3; animation: profile-in .6s var(--ease) both; }
+    @keyframes profile-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .profile-identity { display: grid; gap: 15px; width: min(100%, 338px); }
+    .profile-portrait {
+      grid-row: 1;
+      display: block;
+      width: min(100%, clamp(176px, 30svh, 245px));
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid rgb(199 235 244 / .45);
+      border-radius: 12px;
+      box-shadow: 0 26px 48px -32px #000;
+    }
+    .profile-heading { font-size: clamp(42px, 5vw, 69px); line-height: 1.08; }
+    .profile-position { margin-top: 7px; color: var(--aqua); font: 500 clamp(13px, 1.2vw, 17px)/1.55 var(--sans); }
+    .profile-summary { color: #c0cfd4; font: 400 15px/1.75 var(--sans); }
+    @media (min-width: 1021px) { .profile-identity { left: 24px; } }
+    .profile-experience { animation-delay: .1s; width: 100%; max-width: 760px; }
+    .profile-experience > h2 { margin: 0 0 clamp(16px, 2vw, 26px); font: 400 clamp(28px, 3vw, 40px)/1.14 var(--serif); letter-spacing: -.02em; }
+    .experience-entry { position: relative; padding: clamp(19px, 2vw, 31px) 0 0 clamp(18px, 2.1vw, 32px); border-top: 1px solid rgb(158 216 228 / .4); }
+    .experience-entry::before { content: ''; position: absolute; inset: -1px auto auto 0; width: 3px; height: 46px; border-radius: 2px; background: var(--aqua); }
+    .experience-entry h3 { margin: 0; font: 600 clamp(17px, 1.5vw, 22px)/1.45 var(--sans); text-wrap: balance; }
+    .experience-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 20px; margin-top: 10px; }
+    .experience-role { color: var(--aqua); font: 500 16px/1.5 var(--sans); }
+    .experience-dates { color: var(--ink-soft); font: 400 14px/1.5 var(--mono); white-space: nowrap; }
+    .experience-duties { display: grid; gap: 10px; margin: 20px 0 0; padding-left: 1.15em; color: #d4dfe3; font: 400 15px/1.7 var(--sans); }
+    .experience-duties li::marker { color: var(--aqua); }
+
+    .skip { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; transition: box-shadow .3s, color .3s; }
+    .skip:hover { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .loader { position: fixed; z-index: 100; inset: 0; background: var(--paper); transition: opacity .9s var(--ease); }
+    .loader.fading { opacity: 0; pointer-events: none; }
+    .loader-name { position: fixed; z-index: 102; top: 3.2vh; left: 4vw; font: 400 clamp(64px, 9vw, 150px)/.95 var(--serif); letter-spacing: -.03em; transform-origin: top left; pointer-events: none; }
+    .loader-letter { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+    .loader-letter span { display: inline-block; animation: letter-in 1s var(--ease) var(--delay) both; }
+    .loader-name.flying .loader-letter:last-child { opacity: 0; transition: opacity .5s var(--ease); }
+    @keyframes letter-in { from { transform: translateY(105%) rotate(8deg); } to { transform: none; } }
+    .load-counter { position: absolute; right: 5vw; bottom: 4vh; color: var(--ink); text-align: right; font-family: var(--mono); }
+    .load-caption { min-height: 15px; color: var(--ink-soft); font-size: 12px; letter-spacing: .14em; }
+    .odometer { display: flex; align-items: flex-end; justify-content: flex-end; font-size: clamp(80px, 12vw, 180px); line-height: 1; letter-spacing: -.09em; }
+    .odo-mask { display: flex; height: 1em; overflow: hidden; }
+    .odo-row { display: flex; animation: odo-in .9s var(--ease) .2s both; }
+    .fading .odo-mask { transform: translateY(-120%); transition: transform .5s cubic-bezier(.6, 0, .8, .4); }
+    .digit { display: block; height: 1em; transition: transform .7s var(--ease), visibility .2s; }
+    .digit span { display: block; height: 1em; }
+    .percent { margin: 0 0 .19em 10px; font-size: .24em; letter-spacing: 0; }
+    @keyframes odo-in { from { transform: translateY(110%); } to { transform: none; } }
+    .skip { position: absolute; left: 4vw; bottom: 4vh; width: 44px; height: 44px; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(238 244 246 / .16); }
+    .cut-intro *, .cut-intro *::before, .cut-intro *::after { transition: none !important; }
+
+    @media (max-width: 820px) {
+      :root { --u: calc(100vw / 390); --nav: 64px; }
+      .site-nav { padding: 0 16px; gap: 10px; }
+      .wordmark { font-size: 24px; }
+      .nav-links { gap: 7px; font-size: 11px; white-space: nowrap; }
+      .home-top { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 16px 12px; }
+      .video-index { justify-items: start; gap: 6px; }
+      .world-frame { --radius: 20px; margin: 0 10px 10px; }
+    }
+    .on-home .world-frame { margin: 0 6px 6px; }
+    .on-home .home-top { gap: 8px; padding-block: 2px 8px; }
+    @media (min-width: 640px) and (max-width: 820px) {
+      .on-home .home-top { grid-template-columns: auto 1fr; }
+      .on-home .video-index { justify-items: end; }
+    }
+    @media (585px < width <= 1020px) {
+      .profile-portrait { width: min(100%, clamp(118px, 18vw, 184px)); }
+      .profile-heading { font-size: clamp(35px, 5vw, 53px); }
+      .profile-experience > h2 { font-size: clamp(26px, 3vw, 34px); }
+      .profile-summary, .experience-duties { font-size: 14px; }
+      .profile-position, .profile-summary { text-wrap: balance; }
+    }
+    @media (max-width: 585px) {
+      .build-panel { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: clamp(30px, 6vw, 44px); min-height: 0; padding: clamp(22px, 4.5vw, 40px); padding-block-end: 60px; }
+      .build-panel .scene { inset: -5% -5% auto; height: 400px; mask-image: linear-gradient(#000 70%, transparent); }
+      .build-panel::after { background: linear-gradient(180deg, rgb(16 25 31 / .57), #10191f min(420px, 55%)); }
+      .profile-identity { grid-template-columns: minmax(0, 1fr) clamp(76px, 24vw, 130px); align-items: center; gap: 14px; width: min(100%, 500px); }
+      .profile-identity header { grid-area: 1 / 1; }
+      .profile-portrait { grid-area: 1 / 2; width: 100%; }
+      .profile-summary { grid-column: 1 / -1; }
+      .profile-heading { font-size: clamp(36px, 9vw, 56px); }
+    }
+    @media (max-width: 480px) {
+      .wordmark { font-size: 20px; }
+      .nav-links { gap: 5px; letter-spacing: .055em; }
+      .portfolio-filters { gap: 4px; }
+      .portfolio-filters a { min-height: 36px; padding: 4px 7px; font-size: 12px; }
+      .video-instructions { margin-top: 5px; }
+      .experience-duties { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+      .loader, .loader-name, .petal, .mote { display: none !important; }
+      .mask > span { transform: none; }
+    }
+    #view-contact { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); }
+    .contact-frame { display: grid; place-items: center; padding: 76px clamp(22px, 6vw, 90px) 60px; border: 1px solid var(--line); background: radial-gradient(ellipse at 90% 15%, #244047 0%, transparent 58%), #131d22; }
+    .contact-layout { width: min(100%, 900px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(36px, 7vw, 110px); }
+    .contact-layout h1 { margin: 0 0 16px; font: 400 clamp(48px, 6vw, 84px)/1.1 var(--serif); }
+    .contact-layout p, .contact-layout dt, .contact-layout figcaption { color: var(--ink-soft); }
+    .contact-layout dl { margin: 30px 0 0; }
+    .contact-layout dt { border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
+    .contact-layout dd { margin: 0; }
+    .contact-copy { width: 100%; background: transparent; border: 0; color: inherit; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding-bottom: 8px; font-size: clamp(18px, 2vw, 27px); }
+    .contact-copy small { color: var(--aqua); font-size: 14px; }
+    .contact-layout a:hover { color: var(--aqua); }
+    .contact-layout figure { margin: 0; text-align: center; }
+    .contact-layout figure a { position: relative; display: block; width: clamp(175px, 23vw, 244px); aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: white; }
+    .contact-layout img { position: absolute; display: block; width: 125%; max-width: none; height: auto; left: -12.5%; top: -36%; }
+    .contact-layout figcaption { margin-top: 12px; font-size: 14px; }
+    @media (max-width: 600px) {
+      .contact-frame { padding: 64px 24px 32px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 26px; max-width: 400px; }
+      .contact-layout figure { justify-self: center; }
+      .contact-layout dl { margin-top: 20px; }
+    }
+    .image-trigger { display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in; }
+    .image-trigger.banner { grid-column:1/-1; }
+    .image-viewer { position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#10171bf5;color:white; }
+    .image-viewer::backdrop { background:#080c10; }
+    .image-viewer[open] { display:grid;grid-template-columns:clamp(44px,6vw,84px) minmax(0,1fr) clamp(44px,6vw,84px);align-items:center; }
+    .image-viewer img { width:100%;height:calc(100dvh - 112px);object-fit:contain; }
+    .image-viewer button { justify-self:center;width:44px;height:44px;border-radius:50%;background:#223039;color:white;font-size:26px;cursor:pointer; }
+    .image-viewer .viewer-close { position:absolute;right:12px;top:8px; }
+    .viewer-caption { position:absolute;bottom:10px;left:12px;right:12px;text-align:center;font-size:14px; }
+      .ring-card:is([data-category="commercial"],[data-category="drama"]) .chip {
+      top: 5px; left: 5px; bottom: auto; white-space: nowrap; padding: 3px 5px;
+      background: #f8f4eaeb; color: #253136; font-size: 10px; gap: 2px;
+    }
+    .ring-card:is([data-category="commercial"],[data-category="drama"]) .face img { object-fit: contain; }
+    .ring-card .face img[src$="no-07-guxiang.webp"] { object-position: center 32%; }
+    .ring-card[data-category="drama"] .face img[src$="no-07-guxiang.webp"] { object-fit: cover; }
+    .ring-card:is([data-category="commercial"],[data-category="drama"]) .card-label { padding: 8px 10px; }
+    .ring-card:is([data-category="commercial"],[data-category="drama"]) .card-kind { display: none; }
+    .ring-card:is([data-category="commercial"],[data-category="drama"]) .card-title { font-size: 17px; line-height: 1.2; white-space: normal; }
+      .project-dialog.is-app { width: min(1440px, calc(100% - 16px)); }
+    .app-info iframe { display:block; width:100%; height:calc(92svh - 140px); border:0; background:#f7f9fc; }
+    .app-info a { display: inline-block; margin: 6px 16px; color: var(--aqua); text-decoration: underline; }
+      .image-viewer button { display:grid; place-items:center; padding:0; }
+    .image-viewer button svg, .project-close svg { display:block; }
+  </style>
+</head>
+<body class="on-home">
+  <header class="site-nav">
+    <a href="#design" data-go="design" class="wordmark" aria-label="作品集首页"><span class="wm-first">作品集</span><span class="wm-rest" aria-hidden="true">.</span></a>
+    <nav class="nav-links" aria-label="主导航">
+
+      <a href="#design" data-go="design" aria-current="page">设计类</a><span aria-hidden="true">/</span>
+      <a href="#video/all" data-go="video">视频类</a><span aria-hidden="true">/</span><a href="#about" data-go="about">个人介绍</a><span aria-hidden="true">/</span><a href="#contact" data-go="contact">联系</a>
+    </nav>
+  </header>
+  <nav class="section-navigation" aria-label="相邻页面" hidden>
+    <a class="section-step" href="#about" data-from="contact" data-go="about" data-step="up" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">个人介绍</span></a>
+    <a class="section-step" href="#about" data-from="video" data-go="about" data-step="down" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">个人介绍</span></a>
+    <a class="section-step" href="#video/all" data-from="design" data-go="video" data-step="down" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">视频作品</span></a>
+    <a class="section-step" href="#contact" data-from="about" data-go="contact" data-step="down" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">联系</span></a>
+    <a class="section-step" href="#video/all" data-from="about" data-go="video" data-step="up" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">视频作品</span></a>
+    <a class="section-step" href="#design" data-from="video" data-go="design" data-step="up" hidden><span class="section-step-icon" aria-hidden="true"></span><span class="section-step-label">设计作品</span></a>
+  </nav>
+
+  <main>
+    <section id="view-gallery" class="view home" aria-labelledby="video-heading">
+      <div class="home-top">
+        <div class="video-heading">
+          <h1 class="sentence" id="video-heading" tabindex="-1"></h1>
+          <h1 class="sentence" id="design-heading" tabindex="-1" hidden></h1>
+          <p class="video-instructions">滚动或拖动浏览，点击查看作品</p>
+        </div>
+        <div class="video-index">
+          <nav class="video-filters portfolio-filters" aria-label="视频作品分类"></nav>
+          <nav class="design-filters portfolio-filters" aria-label="设计作品分类" hidden></nav>
+          <p class="video-count" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="world-frame entering open">
+        <div class="scene" data-depth="10" aria-hidden="true"><img alt="" fetchpriority="high"><video muted loop playsinline preload="none"></video></div>
+        <div class="pt-layer pt-back" data-depth="22" aria-hidden="true"></div>
+        <div class="wall" aria-label="作品轮播" role="group" aria-hidden="true">
+          <div class="lens"><div class="ring"></div></div>
+        </div>
+        <div class="mist" data-depth="34" aria-hidden="true"></div>
+        <div class="pt-layer pt-front" data-depth="48" aria-hidden="true"></div>
+        <div class="motes" data-depth="40" aria-hidden="true"></div>
+        <div class="video-empty" role="status" hidden><h2></h2><p>作品待补充</p></div>
+      </div>
+    </section>
+
+    <section id="view-about" class="view build" aria-labelledby="about-heading" hidden>
+      <div class="world-frame build-panel">
+        <div class="scene" data-depth="10" aria-hidden="true"><img alt=""><video muted loop playsinline preload="none"></video></div>
+        <div class="pt-layer pt-back" data-depth="22" aria-hidden="true"></div>
+        <div class="profile-identity">
+          <header>
+            <h1 class="sentence profile-heading" id="about-heading" tabindex="-1"></h1>
+            <p class="profile-position">AIGC 视频生成师 / 创意视觉设计师</p>
+          </header>
+          <img class="profile-portrait" src="assets/profile-portrait.png" width="357" height="446" alt="谷英铭的个人照片" decoding="async">
+          <p class="profile-summary">视觉传达设计本科毕业，拥有企业 AI 短剧与视觉设计实习经验。注重画面质量与风格统一。</p>
+        </div>
+        <section class="profile-experience" id="profile-experience" aria-labelledby="profile-experience-heading">
+          <h2 id="profile-experience-heading">工作履历</h2>
+          <article class="experience-entry">
+            <h3>博易创为（北京）数字传媒股份有限公司</h3>
+            <div class="experience-meta">
+              <p class="experience-role">AIGC 内容制作师</p>
+              <p class="experience-dates"><time datetime="2025-06">2025.06</time> – <time datetime="2026-12">2026.12</time></p>
+            </div>
+            <ul class="experience-duties">
+              <li>按脚本和分镜拆解角色、场景、道具和镜头需求，编写并优化提示词。</li>
+              <li>生成 AI 图像和视频，制作角色、场景、道具、分镜画面及镜头首尾帧。</li>
+              <li>处理、整理和优化项目所需的图片与视频素材，负责视频项目中的线拍素材合成。</li>
+              <li>筛选、检查并调整素材，完成返修与交付。</li>
+            </ul>
+          </article>
+        </section>
+        <div class="pt-layer pt-front" data-depth="48" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view" aria-labelledby="contact-heading" hidden>
+      <div class="world-frame contact-frame">
+        <div class="contact-layout">
+          <div><h1 id="contact-heading" tabindex="-1">联系</h1>
+            <p>谷英铭 · AIGC 视频生成师 / 创意视觉设计师</p>
+            <dl><dt>电话</dt><dd><button type="button" class="contact-copy" data-copy="17710896396"><span>17710896396</span><small aria-live="polite">复制</small></button></dd>
+            <dt>邮箱</dt><dd><button type="button" class="contact-copy" data-copy="gu32301@163.com"><span>gu32301@163.com</span><small aria-live="polite">复制</small></button></dd></dl>
+          </div>
+          <figure><a href="assets/contact-wechat.jpg" target="_blank" rel="noopener" aria-label="查看微信二维码原图"><img src="assets/contact-wechat.jpg" width="888" height="1130" alt="谷英铭的微信二维码"></a><figcaption>微信扫码添加好友</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" aria-labelledby="project-title">
+    <div class="project-head">
+      <div><p class="project-kind"></p><h2 id="project-title" class="project-title"></h2></div>
+      <button type="button" class="project-close" aria-label="关闭作品预览" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    </div>
+    <div class="project-media" aria-hidden="true" hidden></div>
+    <div class="project-playback" hidden>
+      <div class="project-media">
+        <video class="project-video" playsinline preload="metadata" aria-label="作品视频"></video>
+      </div>
+      <div class="transport" hidden><button type="button" data-play aria-label="播放" title="播放"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/><path d="M7 5v14 M16 5v14"/></svg></button><input type="range" min="0" max="1000" value="0" aria-label="播放进度"><output>0:00</output><button type="button" data-mute aria-label="静音" title="静音"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/><path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6 M22 9l-6 6"/></svg></button><button type="button" data-full aria-label="全屏" title="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/><path d="M9 3v6H3 M15 3v6h6 M21 15h-6v6 M3 15h6v6"/></svg></button></div>
+      <div class="project-video-source"><a target="_blank" rel="noopener noreferrer">在快手观看</a></div>
+    </div>
+    <div class="app-info" hidden><a target="_blank" rel="noopener noreferrer">独立窗口打开 ↗</a><iframe title="ColorKit 官方下载网站"></iframe></div>
+    <div class="project-artwork" role="group" aria-label="作品图片" hidden></div>
+    <div class="project-chapters" role="group" aria-label="选集" hidden></div>
+    <div class="project-placeholder-details" hidden><p class="project-design-types"></p><p class="project-design-focus"></p></div>
+    <div class="project-tabs" role="tablist" aria-label="作品资料">
+      <button type="button" class="project-tab" role="tab" id="project-tab-intro" aria-selected="true" aria-controls="project-panel-intro" data-section="intro">简介</button>
+      <button type="button" class="project-tab" role="tab" id="project-tab-characters" aria-selected="false" aria-controls="project-panel-characters" data-section="characters" tabindex="-1">人物资产</button>
+      <button type="button" class="project-tab" role="tab" id="project-tab-props" aria-selected="false" aria-controls="project-panel-props" data-section="props" tabindex="-1">道具资产</button>
+      <button type="button" class="project-tab" role="tab" id="project-tab-scenes" aria-selected="false" aria-controls="project-panel-scenes" data-section="scenes" tabindex="-1">场景资产</button>
+    </div>
+    <div class="project-panel" role="tabpanel" id="project-panel-intro" aria-labelledby="project-tab-intro" tabindex="0"></div>
+    <div class="project-panel" role="tabpanel" id="project-panel-characters" aria-labelledby="project-tab-characters" tabindex="0" hidden></div>
+    <div class="project-panel" role="tabpanel" id="project-panel-props" aria-labelledby="project-tab-props" tabindex="0" hidden></div>
+    <div class="project-panel" role="tabpanel" id="project-panel-scenes" aria-labelledby="project-tab-scenes" tabindex="0" hidden></div>
+  </dialog>
+  <dialog class="image-viewer" aria-label="图片大图预览">
+    <button class="viewer-close" type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    <button class="viewer-prev" type="button" aria-label="上一张"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5L8.5 12L15.5 19"/></svg></button>
+    <img alt="">
+    <button class="viewer-next" type="button" aria-label="下一张"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5L15.5 12L8.5 19"/></svg></button>
+    <p class="viewer-caption" aria-live="polite"></p>
+  </dialog>
+
+  <div class="preview-anchor" aria-hidden="true">
+    <div class="preview">
+      <div class="preview-media"></div>
+      <div class="preview-meta"><p class="preview-kicker"></p><p class="preview-blurb"></p></div>
+    </div>
+  </div>
+
+  <div class="loader" aria-label="正在载入作品集">
+    <div class="load-counter" aria-hidden="true">
+      <div class="load-caption"></div>
+      <div class="odometer"><div class="odo-mask"><div class="odo-row"></div></div><span class="percent">%</span></div>
+    </div>
+    <button type="button" class="skip" aria-label="跳过开场动画" title="跳过开场动画">↗</button>
+  </div>
+  <div class="loader-name" aria-hidden="true"><span class="loader-letter" style="--delay:.10s"><span>作</span></span><span class="loader-letter" style="--delay:.18s"><span>品</span></span><span class="loader-letter" style="--delay:.26s"><span>集</span></span><span class="loader-letter" style="--delay:.34s"><span>.</span></span></div>
+
+  <script>
+    'use strict';
+
+    const assetBase = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+    const seaVideo = assetBase + 'hf_20261111_232613_bf108dd9-dc98-4729-9163-748475f20b61.mp4';
+    const seaImage = assetBase + 'hf_20261111_224417_17e8d78c-9384-4a50-93b4-92510f1957db.png';
+    const imageProxy = (source, width) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(source)}&w=${width}&q=85`;
+    const banquetCharacters = [
+      ['宴会女宾代表', './assets/no-09/character-01.webp'],
+      ['Ethan · 灰西装', './assets/no-09/character-02.webp'],
+      ['黑西装女子', './assets/no-09/character-03.webp'],
+      ['皮衣男', './assets/no-09/character-04.webp'],
+      ['黄衣男', './assets/no-09/character-05.webp'],
+      ['绿帽衫男', './assets/no-09/character-06.webp'],
+      ['Ethan · 旧照造型', './assets/no-09/character-07.webp', 1],
+      ['红裙女子', './assets/no-09/character-08.webp'],
+      ['宴会男宾代表', './assets/no-09/character-09.webp'],
+    ];
+    const sites = [
+      ['Look Circle', 'hf_20261111_034848_928e6733-ce60-48f4-9a65-14dc76a1d74b', 16/9, 'brand'],
+      ['Video Studio', 'hf_20261110_232427_5e9a291a-5c3e-4f0e-9506-06fedc0020f4', 16/9, 'build'],
+      ['Balloon Drop', 'hf_20261109_030427_0961b20a-ba6b-4094-8ea2-de5916dfa0b3', 16/9, 'brand'],
+      ['Fox Couture', 'hf_20261107_154307_13b28214-7ca8-4b2a-b8aa-a2f84e7cfcec', 16/10, 'brand'],
+      ['千禧年的街机厅 · 互动影游', './assets/video-covers/no-05-arcade.webp', 4/3, 'build', { playerPoster: './assets/video-covers/no-05-arcade-player.webp',
+        intro: '2003年的英雄游戏厅里，阿宇换了五块钱代币，在新到的格斗游戏里看见一个酷似自己的角色。好友小远接过摇杆，他转身认识了跳舞机旁的女孩。可在阿宇的记忆里，她已经一次次倒在这间游戏厅。等一只机械手从屏幕里伸出来，这个看似寻常的下午，才露出循环的另一面。',
+        category: 'drama',
+        playback: {
+          source: './no-05-arcade.mp4',
+          shareUrl: 'https://www.kuaishou.com/f/X9R2qI2acnmA1Ys',
+        },
+        characters: [
+          ['阿宇深蓝运动服四宫格', './assets/no-05/character-ayu.webp'],
+          ['复古柜台老板娘四宫格', './assets/no-05/character-01.webp'],
+          ['小远角色四宫格', './assets/no-05/character-02.webp'],
+          ['灰紫帽衫街机玩家四视图', './assets/no-05/character-03.webp'],
+          ['海军风女生角色四宫格', './assets/no-05/character-04.webp'],
+          ['街机英雄机械反派四视图', './assets/no-05/character-05.webp'],
+          ['街机英雄高马尾少女四视图', './assets/no-05/character-06.webp'],
+        ],
+        props: [
+          ['街机古铜代币六视图', './assets/no-05/prop-01.webp'],
+          ['灰蓝五元街机兑换票六视图', './assets/no-05/prop-02.webp'],
+          ['复古粉紫娃娃机六视图', './assets/no-05/prop-03.webp'],
+          ['红色棒棒糖六面图', './assets/no-05/prop-04.webp'],
+          ['经典格斗街机六视图', './assets/no-05/prop-06.webp'],
+          ['白底六宫格铜币形态对照', './assets/no-05/prop-07.webp'],
+          ['跳舞机六宫格视图', './assets/no-05/prop-08.webp'],
+        ],
+        scenes: [
+          ["千禧街机厅 · 作品海报", "./assets/supplement-5/scenes-1.webp"],
+          ['千禧街机厅的跳舞机与娃娃机', './assets/no-05/scene-01.webp'],
+          ['千禧年空场格斗街机厅', './assets/no-05/scene-02.webp'],
+          ['2003年千禧街机厅入口', './assets/no-05/scene-03.webp'],
+          ['千禧街机厅的冷蓝空场', './assets/no-05/scene-04.webp'],
+          ['千禧街机厅俯瞰', './assets/no-05/scene-05.webp'],
+          ['千禧霓虹街机厅俯瞰', './assets/no-05/scene-06.webp'],
+          ['冷蓝光下的格斗机厅', './assets/no-05/scene-07.webp'],
+          ['千禧霓虹街机厅俯视图', './assets/no-05/scene-08.webp'],
+        ],
+      }],
+      ['拇指运动相机', './no-06-libtv.webp', 16/9, 'build', {
+        intro: '一束柔光扫过黑色镜片，镜头向后拉，白色机身才完整露出。这支科技产品短片把产品放在纯白背景上，让它缓缓转向侧面，再用微距镜头带出外壳上的细密斜纹。直到青色指示灯亮起，画面才从局部回到整体，以三个并列视角交代产品的轮廓与细节。',
+        category: 'commercial',
+        scenes: [
+          ['01_彩光产品棚_45度', './assets/tvc-06/scenes-1.webp'],
+          ['01_彩光产品棚_90度俯视', './assets/tvc-06/scenes-2.webp'],
+          ['02_雨天混凝土下穿隧道_45度', './assets/tvc-06/scenes-3.webp'],
+          ['02_雨天混凝土下穿隧道_90度俯视', './assets/tvc-06/scenes-4.webp'],
+          ['03_雨天玻璃街区与高架_45度', './assets/tvc-06/scenes-5.webp'],
+          ['03_雨天玻璃街区与高架_90度俯视', './assets/tvc-06/scenes-6.webp'],
+          ['04_夕照积水广场_45度', './assets/tvc-06/scenes-7.webp'],
+          ['04_夕照积水广场_90度俯视', './assets/tvc-06/scenes-8.webp'],
+          ['05_夕阳拱形骑行天桥_45度', './assets/tvc-06/scenes-9.webp'],
+          ['05_夕阳拱形骑行天桥_90度俯视', './assets/tvc-06/scenes-10.webp'],
+          ['06_灰阶斜影产品棚_45度', './assets/tvc-06/scenes-11.webp'],
+          ['06_灰阶斜影产品棚_90度俯视', './assets/tvc-06/scenes-12.webp'],
+          ['07_高山岩脊与碎石骑行道_45度', './assets/tvc-06/scenes-13.webp'],
+          ['07_高山岩脊与碎石骑行道_90度俯视', './assets/tvc-06/scenes-14.webp'],
+          ['08_黑岩海岸入水点_45度', './assets/tvc-06/scenes-15.webp'],
+          ['08_黑岩海岸入水点_90度俯视', './assets/tvc-06/scenes-16.webp'],
+          ['09_深蓝海底岩壁_45度', './assets/tvc-06/scenes-17.webp'],
+          ['09_深蓝海底岩壁_90度俯视', './assets/tvc-06/scenes-18.webp'],
+          ['10_黑底水花特效棚_45度', './assets/tvc-06/scenes-19.webp'],
+          ['10_黑底水花特效棚_90度俯视', './assets/tvc-06/scenes-20.webp'],
+          ['11_渔港木栈桥_45度', './assets/tvc-06/scenes-21.webp'],
+          ['11_渔港木栈桥_90度俯视', './assets/tvc-06/scenes-22.webp'],
+          ['12_蓝调玻璃展馆与连廊_45度', './assets/tvc-06/scenes-23.webp'],
+          ['12_蓝调玻璃展馆与连廊_90度俯视', './assets/tvc-06/scenes-24.webp'],
+          ['13_城市夜景玻璃观景露台_45度', './assets/tvc-06/scenes-25.webp'],
+          ['13_城市夜景玻璃观景露台_90度俯视', './assets/tvc-06/scenes-26.webp'],
+          ['14_高调白色产品展台_45度', './assets/tvc-06/scenes-27.webp'],
+          ['14_高调白色产品展台_90度俯视', './assets/tvc-06/scenes-28.webp'],
+        ],
+        playback: { source: './no-06-libtv.mp4' },
+        characters: [
+          ['人物 01', './assets/no-06/character-01.webp'],
+          ['人物 02', './assets/no-06/character-02.webp'],
+          ['人物 03', './assets/no-06/character-03.webp'],
+          ['人物 04', './assets/no-06/character-04.webp'],
+          ['人物 05', './assets/no-06/character-05.webp'],
+        ],
+        props: [
+          ['道具 01 · 绿色款', './assets/no-06/prop-01.webp'],
+          ['道具 02 · 白色款', './assets/no-06/prop-02.webp'],
+          ['道具 03 · 紫色款', './assets/no-06/prop-03.webp'],
+          ['道具 04 · 黑色款', './assets/no-06/prop-04.webp'],
+          ['道具 05 · 蓝色款', './assets/no-06/prop-05.webp'],
+          ['道具 06 · 橙色款', './assets/no-06/prop-06.webp'],
+          ['道具 07 · 绿色款', './assets/no-06/prop-07.webp'],
+        ],
+      }],
+      ['故乡', './assets/video-covers/no-07-guxiang.webp', 1920/1292, 'brand', { playerPoster: './assets/video-covers/no-07-guxiang-player.webp',
+        intro: '语文考试要写《我的故乡》，成杰却不知道该写哪里。他出生在城里，父母来自河南，作文里的油菜花和青瓦房，只能从想象中借来。一次深夜返乡，他跟着父母坐上火车，穿上孝服，在老家的席间遇见叫得出他名字的亲人。可他们笑着喊他「北京人」，让那道作文题又有了另一层意思。',
+        category: 'drama',
+        playback: {
+          source: './no-07-guxiang.mp4',
+          shareUrl: 'https://www.kuaishou.com/f/X-8WRy38MtfvX2gx',
+        },
+        characters: [
+          ['人物 01 · 成杰孝服角色四视图', './assets/no-07/character-01.webp'],
+          ['人物 02 · 成杰返乡蓝外套角色设定', './assets/no-07/character-02.webp'],
+          ['人物 03 · 中年女教师四视图', './assets/no-07/character-03.webp'],
+          ['人物 04 · 成杰母亲写实角色设定', './assets/no-07/character-04.webp'],
+          ['人物 05 · 河南乡村男孩四视图', './assets/no-07/character-05.webp'],
+          ['人物 06 · 成杰父亲角色四视图', './assets/no-07/character-06.webp'],
+          ['人物 07 · 成杰蓝白校服四宫格', './assets/no-07/character-07.webp'],
+          ['人物 08 · 乡村长者四视图', './assets/no-07/character-08.webp'],
+          ['人物 09 · 蓝白校服女生四视图', './assets/no-07/character-09.webp'],
+        ],
+        props: [
+          ['道具 01 · 返乡手提箱正交六视图', './assets/no-07/prop-01.webp'],
+          ['道具 02 · 老屋花被六视图', './assets/no-07/prop-02.webp'],
+          ['道具 03 · 旧式显像管电视六视图', './assets/no-07/prop-03.webp'],
+          ['道具 04 · 我的故乡作文试卷六视图', './assets/no-07/prop-04.webp'],
+          ['道具 05 · 旧木双人课桌六视图', './assets/no-07/prop-05.webp'],
+          ['道具 06 · 蓝色书包六视图', './assets/no-07/prop-06.webp'],
+          ['道具 07 · 花纹瓷碗六视图', './assets/no-07/prop-07.webp'],
+          ['道具 08 · 黑框遗像六视图', './assets/no-07/prop-08.webp'],
+        ],
+        scenes: [
+          ["我的故乡 · 作品海报", "./assets/supplement-7/scenes-2.webp"],
+          ['场景 01 · 灰砖旧巷与院门', './assets/no-07/scene-01.webp'],
+          ['场景 02 · 老街公交站与拆迁工地', './assets/no-07/scene-02.webp'],
+          ['场景 03 · 乡村老教室', './assets/no-07/scene-03.webp'],
+          ['场景 04 · 旧街拆迁区与公交站', './assets/no-07/scene-04.webp'],
+          ['场景 05 · 乡村小学教室俯视图', './assets/no-07/scene-05.webp'],
+          ['场景 06 · 灰砖巷与旧院门', './assets/no-07/scene-06.webp'],
+          ['场景 07 · 故乡老屋一隅', './assets/no-07/scene-07.webp'],
+          ['场景 08 · 返乡列车蓝色车厢', './assets/no-07/scene-08.webp'],
+          ['场景 09 · 蓝围挡外的公交车厢', './assets/no-07/scene-09.webp'],
+          ['场景 10 · 薄雾晨光中的故乡田野', './assets/no-07/scene-10.webp'],
+          ['场景 11 · 故乡旧屋俯视一隅', './assets/no-07/scene-11.webp'],
+          ['场景 12 · 返乡列车俯视车厢', './assets/no-07/scene-12.webp'],
+          ['场景 13 · 薄雾晨光中的故乡田野', './assets/no-07/scene-13.webp'],
+          ['场景 14 · 旧窗下的老木床', './assets/no-07/scene-14.webp'],
+          ['场景 15 · 故乡老屋的窗下木床', './assets/no-07/scene-15.webp'],
+          ['场景 16 · 村中老屋灵堂', './assets/no-07/scene-16.webp'],
+          ['场景 17 · 灰砖小院圆桌宴', './assets/no-07/scene-17.webp'],
+          ['场景 19 · 老屋外梯通向瓦顶', './assets/no-07/scene-19.webp'],
+          ['场景 20 · 田野农舍补齐瓦顶', './assets/no-07/scene-20.webp'],
+          ['场景 21 · 故乡老屋的外梯与瓦顶', './assets/no-07/scene-21.webp'],
+          ['场景 22 · 俯瞰城市公交车厢', './assets/no-07/scene-22.webp'],
+          ['场景 24 · 田边双坟与枯枝', './assets/no-07/scene-24.webp'],
+          ['场景 25 · 村中灵堂俯视图', './assets/no-07/scene-25.webp'],
+          ['场景 26 · 灰砖院落圆桌宴席', './assets/no-07/scene-26.webp'],
+          ['场景 27 · 田边双土丘俯视图', './assets/no-07/scene-27.webp'],
+          ['场景 28 · 城中旧居正投影', './assets/no-07/scene-28.webp'],
+          ['场景 29 · 老屋卧室正投影平面图', './assets/no-07/scene-29.webp'],
+          ['场景 30 · 村中灵堂俯视图', './assets/no-07/scene-30.webp'],
+        ],
+      }],
+      ['五黑丸', './assets/video-covers/no-08-wuheiwan.webp', 3/2, 'brand', { playerPoster: './assets/video-covers/no-08-wuheiwan-player.webp',
+        intro: '公堂上，一名女子指着身旁的男子喊冤，说他偷了自己的东西。随从呈上证物，罐盖一开，金光晃得县令凑近了看。他拆开金箔尝了一颗，随从又端出四格木盘，细数做五黑丸的原料。眼看案子就要水落石出，县令却越吃越起劲，竟找了个由头要把证物扣下。',
+        category: 'commercial',
+        props: [
+          ["五黑丸透明罐六面图-3", "./assets/supplement-8/props-3.webp"],
+          ["深炭黑丸六视图-2", "./assets/supplement-8/props-7.webp"],
+          ["红木托盘六视图修正版-5", "./assets/supplement-8/props-8.webp"],
+          ["红棕木四格托盘六视图-1", "./assets/supplement-8/props-9.webp"],
+          ["金箔丸六视图-4", "./assets/supplement-8/props-10.webp"],
+        ],
+        mediaRatio: 1078/1920,
+        playback: {
+          source: './no-08-wuheiwan.mp4',
+          shareUrl: 'https://www.kuaishou.com/f/X3tP46qd7kcI5sX',
+        },
+        characters: [
+          ['人物 01', './assets/no-08/character-01.webp'],
+          ['人物 02', './assets/no-08/character-02.webp'],
+          ['人物 03', './assets/no-08/character-03.webp'],
+          ['人物 04', './assets/no-08/character-04.webp'],
+          ['人物 05', './assets/no-08/character-05.webp'],
+        ],
+        scenes: [
+          ["五黑丸静物俯拍展陈-1", "./assets/supplement-8/scenes-4.webp"],
+          ["公堂前廊道垂直顶视实景-6", "./assets/supplement-8/scenes-5.webp"],
+          ["公堂审案区垂直顶视图-4", "./assets/supplement-8/scenes-6.webp"],
+          ['场景 01 · 公堂全景俯视', './assets/no-08/scene-01.webp'],
+          ['场景 02 · 公堂案台俯视', './assets/no-08/scene-02.webp'],
+          ['场景 03 · 五黑丸桌面特写', './assets/no-08/scene-03.webp'],
+        ],
+      }],
+      ['姥姥的遗产', './assets/video-covers/no-10-grandma.webp', 16/9, 'brand', { playerPoster: './assets/video-covers/no-10-grandma-player.webp', intro: '小时候，飞飞总有办法从姥姥手里讨到零花钱，还会为了少给的几块钱跟她赌气。后来他去吉林上大学，又忙着工作，每次接电话都答应过年再回去。多年后，飞飞回老屋收拾东西，从姥姥的旧迷彩包里摸出一个烟盒。盒里叠好的钱，让他终于想起小时候问过她的那五毛钱。',
+        category: 'drama', mediaRatio: 1, playback: { source: './no-10-grandma.mp4' },
+        characters: [
+          ['童年外孙 · 夏装', './assets/no-10/characters-01.webp'],
+          ['姥姥 · 早期', './assets/no-10/characters-02.webp'],
+          ['母亲 · 早期', './assets/no-10/characters-03.webp'],
+          ['外孙 · 2014年19岁', './assets/no-10/characters-04.webp'],
+          ['外孙 · 2016年21岁', './assets/no-10/characters-05.webp'],
+          ['外孙 · 2019年24岁', './assets/no-10/characters-06.webp'],
+          ['外孙 · 2022年27岁主持礼服', './assets/no-10/characters-07.webp'],
+          ['外孙 · 2026年31岁', './assets/no-10/characters-08.webp'],
+          ['姥姥 · 晚年格纹装', './assets/no-10/characters-09.webp'],
+          ['母亲 · 2026年', './assets/no-10/characters-10.webp'],
+        ],
+        props: [
+          ['旧红白烟盒 · 六面', './assets/no-10/props-01.webp'],
+          ['旧纸币叠 · 六面', './assets/no-10/props-02.webp'],
+          ['金属硬币 · 六面', './assets/no-10/props-03.webp'],
+          ['迷彩斜挎包 · 六面', './assets/no-10/props-04.webp'],
+          ['老人按键手机 · 六面', './assets/no-10/props-05.webp'],
+          ['黑色智能手机 · 六面', './assets/no-10/props-06.webp'],
+          ['旧矮木凳 · 六面', './assets/no-10/props-07.webp'],
+          ['主持话筒 · 六面', './assets/no-10/props-08.webp'],
+          ['老式瓷饭碗 · 六面', './assets/no-10/props-09.webp'],
+          ['木筷一双 · 六面', './assets/no-10/props-10.webp'],
+          ['老式白瓷茶壶 · 六面', './assets/no-10/props-11.webp'],
+          ['老式白瓷茶杯 · 六面', './assets/no-10/props-12.webp'],
+          ['红色圆果盘 · 六面', './assets/no-10/props-13.webp'],
+          ['黑色腕表 · 六面', './assets/no-10/props-14.webp'],
+          ['圆框眼镜 · 六面', './assets/no-10/props-15.webp'],
+          ['旧物纸箱 · 六面', './assets/no-10/props-16.webp'],
+          ['木质衣帽架 · 六面', './assets/no-10/props-17.webp'],
+          ['旧家庭相框 · 六面', './assets/no-10/props-18.webp'],
+        ],
+        scenes: [
+          ['场景 01', './assets/no-10/scenes-01.webp'],
+          ['场景 02', './assets/no-10/scenes-02.webp'],
+          ['场景 03', './assets/no-10/scenes-03.webp'],
+          ['场景 04', './assets/no-10/scenes-04.webp'],
+          ['场景 05', './assets/no-10/scenes-05.webp'],
+          ['场景 06', './assets/no-10/scenes-06.webp'],
+          ['场景 07', './assets/no-10/scenes-07.webp'],
+          ['场景 08', './assets/no-10/scenes-08.webp'],
+          ['场景 09', './assets/no-10/scenes-09.webp'],
+          ['场景 10', './assets/no-10/scenes-10.webp'],
+          ['场景 11', './assets/no-10/scenes-11.webp'],
+          ['场景 12', './assets/no-10/scenes-12.webp'],
+          ['场景 13', './assets/no-10/scenes-13.webp'],
+          ['场景 14', './assets/no-10/scenes-14.webp'],
+          ['场景 15', './assets/no-10/scenes-15.webp'],
+          ['场景 16', './assets/no-10/scenes-16.webp'],
+          ['场景 17', './assets/no-10/scenes-17.webp'],
+          ['场景 18', './assets/no-10/scenes-18.webp'],
+          ['场景 19', './assets/no-10/scenes-19.webp'],
+          ['场景 20', './assets/no-10/scenes-20.webp'],
+          ['场景 21', './assets/no-10/scenes-21.webp'],
+          ['场景 22', './assets/no-10/scenes-22.webp'],
+          ['场景 23', './assets/no-10/scenes-23.webp'],
+          ['场景 24', './assets/no-10/scenes-24.webp'],
+          ['场景 25', './assets/no-10/scenes-25.webp'],
+          ['场景 26', './assets/no-10/scenes-26.webp'],
+          ['场景 27', './assets/no-10/scenes-27.webp'],
+          ['场景 28', './assets/no-10/scenes-28.webp'],
+          ['场景 29', './assets/no-10/scenes-29.webp'],
+          ['场景 30', './assets/no-10/scenes-30.webp'],
+          ['场景 31', './assets/no-10/scenes-31.webp'],
+          ['场景 32', './assets/no-10/scenes-32.webp'],
+          ['场景 33', './assets/no-10/scenes-33.webp'],
+          ['场景 34', './assets/no-10/scenes-34.webp'],
+          ['场景 35', './assets/no-10/scenes-35.webp'],
+          ['场景 36', './assets/no-10/scenes-36.webp'],
+        ],
+      }],
+      ['美漫 · 宴会篇', './assets/video-covers/no-09-banquet-01.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/no-09-banquet-01-player.webp',
+        category: 'drama',
+        props: [
+          ["粉色三摄手机", "./assets/supplement-10/props-21.webp"],
+          ["黑色手机与旧照", "./assets/supplement-10/props-22.webp"],
+          ["奶白三层蛋糕", "./assets/supplement-10/props-23.webp"],
+          ["深红两层蛋糕", "./assets/supplement-10/props-24.webp"],
+          ["透明短酒杯", "./assets/supplement-10/props-25.webp"],
+          ["细高脚杯", "./assets/supplement-10/props-26.webp"],
+          ["金色圆边小桌", "./assets/supplement-10/props-27.webp"],
+          ["深红花束与花瓶", "./assets/supplement-10/props-28.webp"],
+          ["透明烛杯", "./assets/supplement-10/props-29.webp"],
+          ["气球装饰簇", "./assets/supplement-10/props-30.webp"],
+          ["透明酒瓶", "./assets/supplement-10/props-31.webp"],
+        ],
+        scenes: [
+          ["宴会厅整体-垂直俯视", "./assets/supplement-10/scenes-11.webp"],
+          ["宴会厅整体-斜上方45度", "./assets/supplement-10/scenes-12.webp"],
+          ["红沙发休息区-垂直俯视", "./assets/supplement-10/scenes-13.webp"],
+          ["红沙发休息区-斜上方45度", "./assets/supplement-10/scenes-14.webp"],
+          ["蛋糕陈列区-垂直俯视", "./assets/supplement-10/scenes-15.webp"],
+          ["蛋糕陈列区-斜上方45度", "./assets/supplement-10/scenes-16.webp"],
+          ["吧台酒水区-垂直俯视", "./assets/supplement-10/scenes-17.webp"],
+          ["吧台酒水区-斜上方45度", "./assets/supplement-10/scenes-18.webp"],
+          ["大屏挑战区-垂直俯视", "./assets/supplement-10/scenes-19.webp"],
+          ["大屏挑战区-斜上方45度", "./assets/supplement-10/scenes-20.webp"],
+        ],
+        mediaRatio: 540/962,
+        chapters: [
+          ['第 1 集', './no-09-banquet-01.mp4', '一场宴会上，灰西装男子自称伊森，席间却没几个人认得他。有人翻出旧照，从声音、鼻梁一直比对到眼下的痣，才认出他就是当年因身材被取笑的那个人。伊森当众提起自己和红裙女子交往过的一年。随着手机里的旧帖和赌约被翻出来，众人起哄的情侣挑战，也牵出了那段感情的旧账。'],
+          ['第 2 集', './no-09-banquet-02.mp4', '伊森的身份已经揭晓，宴会上争论的却成了另一件事：为什么当年的恋情一直没有公开？有人试图把曾经的嘲弄说成激励，伊森不愿让旁人替自己解释那些伤害。众人还等着他按情侣挑战的规矩选人，他却转向黑西装女子，向她伸出手。红裙女子猛地站起来，打断了全场的等待。'],
+        ].map(([label, source, intro], index) => [
+          label, {
+            intro,
+            playback: { source },
+            characters: banquetCharacters.filter(([, , onlyEpisode]) => !onlyEpisode || onlyEpisode === index + 1),
+          },
+        ]),
+      }],
+      ['Almost', './assets/video-covers/comics-11-ep-2.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/comics-11-ep-2-player.webp',
+        category: 'drama', mediaRatio: 1280/720,
+        chapters: [
+          ['第 2 集', { intro: '校园里，金发女生和深发男生只要碰面就容易呛起来，先前的一场赌约让两人都带着戒心。可在手机另一头，一段匿名聊天却亲近到足以约定晚上见面。女生如约赴会，男生也到了附近，却迟迟没有走过去。她等来的是一条道歉信息，依然不知道，刚才究竟是谁离她那么近。', playback: { source: './assets/comics-11/ep-2.mp4' } }],
+          ['第 4 集', { intro: '一项校园影像作业把平时互相挖苦的两个人分到了一组。要拍出一段能用的采访，他们得商量问题、敲定外景，还要一起补拍镜头。那些在走廊里说不上几句的话，在讨论拍摄时反倒有了下文。两人专注于手里的项目，旁边一名戴眼镜的女生也举起相机，把他们的相处拍了下来。', playback: { source: './assets/comics-11/ep-4.mp4' } }],
+        ],
+        characters: [
+          ['金发女生-第2集开衫', './assets/comics-11/characters-1.webp'],
+          ['金发女生-第4集卫衣', './assets/comics-11/characters-2.webp'],
+          ['深发男生-第2集黑外套', './assets/comics-11/characters-3.webp'],
+          ['深发男生-夜间帽衫', './assets/comics-11/characters-4.webp'],
+          ['深发男生-第4集牛仔夹克', './assets/comics-11/characters-5.webp'],
+          ['深发男生-画画造型', './assets/comics-11/characters-6.webp'],
+          ['眼镜女生-摄影造型', './assets/comics-11/characters-7.webp'],
+          ['眼镜女生-第2集格纹造型', './assets/comics-11/characters-8.webp'],
+          ['深绿毛衣卷发男', './assets/comics-11/characters-9.webp'],
+          ['Logan白帽衫', './assets/comics-11/characters-10.webp'],
+          ['红发公告栏男', './assets/comics-11/characters-11.webp'],
+          ['课堂教师', './assets/comics-11/characters-12.webp'],
+          ['金发女生-卧室酒红卫衣', './assets/comics-11/characters-13.webp'],
+        ],
+        props: [
+          ['浅色手机', './assets/comics-11/props-1.webp'],
+          ['深色手机', './assets/comics-11/props-2.webp'],
+          ['银黑摄影相机', './assets/comics-11/props-3.webp'],
+          ['黑色项目相机', './assets/comics-11/props-4.webp'],
+          ['相机三脚架', './assets/comics-11/props-5.webp'],
+          ['银色笔记本电脑', './assets/comics-11/props-6.webp'],
+          ['棕色学生背包', './assets/comics-11/props-7.webp'],
+          ['黑色学生背包', './assets/comics-11/props-8.webp'],
+          ['笔记本与文件夹', './assets/comics-11/props-9.webp'],
+          ['胶带卷', './assets/comics-11/props-10.webp'],
+          ['马克笔与剪刀', './assets/comics-11/props-11.webp'],
+          ['纸板箱', './assets/comics-11/props-12.webp'],
+          ['电池与小器材', './assets/comics-11/props-13.webp'],
+          ['包耳耳机', './assets/comics-11/props-14.webp'],
+          ['木画架画布', './assets/comics-11/props-15.webp'],
+          ['画笔与颜料盘', './assets/comics-11/props-16.webp'],
+          ['黑色摩托车', './assets/comics-11/props-17.webp'],
+          ['单板滑雪板', './assets/comics-11/props-18.webp'],
+          ['美式橄榄球', './assets/comics-11/props-19.webp'],
+        ],
+        scenes: [
+          ['女生卧室-垂直俯视', './assets/comics-11/scenes-1.webp'],
+          ['女生卧室-斜上方45度', './assets/comics-11/scenes-2.webp'],
+          ['男生暗室-垂直俯视', './assets/comics-11/scenes-3.webp'],
+          ['男生暗室-斜上方45度', './assets/comics-11/scenes-4.webp'],
+          ['浴室镜前-垂直俯视', './assets/comics-11/scenes-5.webp'],
+          ['浴室镜前-斜上方45度', './assets/comics-11/scenes-6.webp'],
+          ['秋日校园白天-垂直俯视', './assets/comics-11/scenes-7.webp'],
+          ['秋日校园白天-斜上方45度', './assets/comics-11/scenes-8.webp'],
+          ['夜间约见石阶-垂直俯视', './assets/comics-11/scenes-9.webp'],
+          ['夜间约见石阶-斜上方45度', './assets/comics-11/scenes-10.webp'],
+          ['普通课堂-垂直俯视', './assets/comics-11/scenes-11.webp'],
+          ['普通课堂-斜上方45度', './assets/comics-11/scenes-12.webp'],
+          ['储物柜走廊-垂直俯视', './assets/comics-11/scenes-13.webp'],
+          ['储物柜走廊-斜上方45度', './assets/comics-11/scenes-14.webp'],
+          ['影像项目教室-垂直俯视', './assets/comics-11/scenes-15.webp'],
+          ['影像项目教室-斜上方45度', './assets/comics-11/scenes-16.webp'],
+          ['公告栏走廊-垂直俯视', './assets/comics-11/scenes-17.webp'],
+          ['公告栏走廊-斜上方45度', './assets/comics-11/scenes-18.webp'],
+          ['校园室外连廊-垂直俯视', './assets/comics-11/scenes-19.webp'],
+          ['校园室外连廊-斜上方45度', './assets/comics-11/scenes-20.webp'],
+          ['摩托停靠硬地-垂直俯视', './assets/comics-11/scenes-21.webp'],
+          ['摩托停靠硬地-斜上方45度', './assets/comics-11/scenes-22.webp'],
+          ['海浪水面-垂直俯视', './assets/comics-11/scenes-23.webp'],
+          ['海浪水面-斜上方45度', './assets/comics-11/scenes-24.webp'],
+          ['单板雪坡-垂直俯视', './assets/comics-11/scenes-25.webp'],
+          ['单板雪坡-斜上方45度', './assets/comics-11/scenes-26.webp'],
+          ['画架室内-垂直俯视', './assets/comics-11/scenes-27.webp'],
+          ['画架室内-斜上方45度', './assets/comics-11/scenes-28.webp'],
+        ],
+      }],
+      ['古装玄幻漫剧', './assets/video-covers/comics-12-ep-4.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/comics-12-ep-4-player.webp',
+        category: 'drama', mediaRatio: 1024/576,
+        chapters: [
+          ['第 4 集', { intro: '雪日街头，一辆马车把侯府九姑娘卷进县主受伤的争执。双方各执一词，九姑娘却留意到县主身上的护身钱，并提醒她少造杀孽。回到药室，九姑娘与白虎谈起断裂的钱串，随后独自来到通天阁。面对做情报买卖的灰衣人，她要查的竟是「九姑娘」本人的生平，以及究竟是谁害死了她。', playback: { source: './assets/comics-12/ep-4.mp4' } }],
+          ['第 5 集', { intro: '通天阁的茶还没喝完，九姑娘又加了一笔生意，要追查父亲真正的死因。回府后，她刚应付完县主一方为车马纠纷上门对质，身体便突然失力。白虎提醒她，有人拿到了她的八字和贴身物，正在远处拘魂。循着这道术法，九姑娘终于见到施术之人，追问他究竟受谁指使。', playback: { source: './assets/comics-12/ep-5.mp4' } }],
+        ],
+        characters: [
+          ['九姑娘', './assets/comics-12/characters-1.webp'],
+          ['发光白虎', './assets/comics-12/characters-2.webp'],
+          ['红衣县主', './assets/comics-12/characters-3.webp'],
+          ['年长随侍', './assets/comics-12/characters-4.webp'],
+          ['红额带披甲护卫', './assets/comics-12/characters-5.webp'],
+          ['车夫与下人代表', './assets/comics-12/characters-6.webp'],
+          ['雪院华服男子', './assets/comics-12/characters-7.webp'],
+          ['通天阁灰衣男子', './assets/comics-12/characters-8.webp'],
+          ['暗殿黑袍男子', './assets/comics-12/characters-9.webp'],
+          ['暗殿铜红甲男子', './assets/comics-12/characters-10.webp'],
+          ['侯府大嫂', './assets/comics-12/characters-11.webp'],
+          ['侯府女眷代表', './assets/comics-12/characters-12.webp'],
+          ['灰发术士', './assets/comics-12/characters-13.webp'],
+          ['幽影', './assets/comics-12/characters-14.webp'],
+        ],
+        props: [
+          ['封闭木马车', './assets/comics-12/props-1.webp'],
+          ['护卫宽刀', './assets/comics-12/props-2.webp'],
+          ['五帝钱护身串', './assets/comics-12/props-3.webp'],
+          ['木质分格药匣', './assets/comics-12/props-4.webp'],
+          ['米色纸卷', './assets/comics-12/props-5.webp'],
+          ['通天阁门饰', './assets/comics-12/props-6.webp'],
+          ['通天阁青瓷茶具', './assets/comics-12/props-7.webp'],
+          ['侯府纹饰茶碗', './assets/comics-12/props-8.webp'],
+          ['暗殿莲形灯', './assets/comics-12/props-9.webp'],
+          ['拘魂布偶', './assets/comics-12/props-10.webp'],
+          ['术士金属小铃', './assets/comics-12/props-11.webp'],
+          ['烛台与蜡烛', './assets/comics-12/props-12.webp'],
+        ],
+        scenes: [
+          ['雪日古街与马车-垂直俯瞰', './assets/comics-12/scenes-1.webp'],
+          ['雪日古街与马车-斜上方45度', './assets/comics-12/scenes-2.webp'],
+          ['雪地宅院与门阶-垂直俯瞰', './assets/comics-12/scenes-3.webp'],
+          ['雪地宅院与门阶-斜上方45度', './assets/comics-12/scenes-4.webp'],
+          ['烛光药室-垂直俯瞰', './assets/comics-12/scenes-5.webp'],
+          ['烛光药室-斜上方45度', './assets/comics-12/scenes-6.webp'],
+          ['通天阁门面与窄巷-垂直俯瞰', './assets/comics-12/scenes-7.webp'],
+          ['通天阁门面与窄巷-斜上方45度', './assets/comics-12/scenes-8.webp'],
+          ['通天阁茶室-垂直俯瞰', './assets/comics-12/scenes-9.webp'],
+          ['通天阁茶室-斜上方45度', './assets/comics-12/scenes-10.webp'],
+          ['暗殿与莲灯-垂直俯瞰', './assets/comics-12/scenes-11.webp'],
+          ['暗殿与莲灯-斜上方45度', './assets/comics-12/scenes-12.webp'],
+          ['侯府会客厅-垂直俯瞰', './assets/comics-12/scenes-13.webp'],
+          ['侯府会客厅-斜上方45度', './assets/comics-12/scenes-14.webp'],
+          ['侯府回廊-垂直俯瞰', './assets/comics-12/scenes-15.webp'],
+          ['侯府回廊-斜上方45度', './assets/comics-12/scenes-16.webp'],
+          ['女主院内房间-垂直俯瞰', './assets/comics-12/scenes-17.webp'],
+          ['女主院内房间-斜上方45度', './assets/comics-12/scenes-18.webp'],
+          ['术士法阵与庭院-垂直俯瞰', './assets/comics-12/scenes-19.webp'],
+          ['术士法阵与庭院-斜上方45度', './assets/comics-12/scenes-20.webp'],
+        ],
+      }],
+      ['守住一碗面的良心', './assets/video-covers/comics-13-ep-4.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/comics-13-ep-4-player.webp',
+        category: 'drama', mediaRatio: 360/640,
+        chapters: [
+          ['第 4 集', { intro: '陈江河搬去县医院后巷开面馆，旧铺的新主人却对着空荡荡的店面报了警。面对赶来的民警，陈江河拿出租赁合同，逐项说明哪些设备是自己花钱买的。旧铺只好重新装修，把回本的希望押在客流上；另一头，陈江河守着几张空桌，打烊时还在琢磨当天剩下的面团该怎么用。', playback: { source: './assets/comics-13/ep-4.mp4' } }],
+          ['第 5 集', { intro: '旧面馆门口还写着免费续面，工人们端碗到柜台，却挨了老板娘一顿数落。几个人放下碗，打电话问陈江河的新店搬到了哪里。县医院后巷远些，但陈老板照样手工拉面，十八块钱让人吃饱。二十多名工友坐进新店时，旧铺也开始发现，接手了门面，未必就能留下从前的熟客。', playback: { source: './assets/comics-13/ep-5.mp4' } }],
+        ],
+        characters: [
+          ['陈江河', './assets/comics-13/characters-1.webp'],
+          ['旧铺黑衣男', './assets/comics-13/characters-2.webp'],
+          ['旧铺老板娘', './assets/comics-13/characters-3.webp'],
+          ['浅蓝制服人员', './assets/comics-13/characters-4.webp'],
+          ['装修估价人员', './assets/comics-13/characters-5.webp'],
+          ['新店帮手', './assets/comics-13/characters-6.webp'],
+          ['领头黄帽工人', './assets/comics-13/characters-7.webp'],
+          ['起身争辩的工友', './assets/comics-13/characters-8.webp'],
+          ['灰衬衫顾客', './assets/comics-13/characters-9.webp'],
+          ['倒地顾客', './assets/comics-13/characters-10.webp'],
+          ['背景食客代表', './assets/comics-13/characters-11.webp'],
+        ],
+        props: [
+          ['道具 01', './assets/comics-13/props-1.webp'],
+          ['道具 02', './assets/comics-13/props-2.webp'],
+          ['道具 03', './assets/comics-13/props-3.webp'],
+          ['道具 04', './assets/comics-13/props-4.webp'],
+          ['道具 05', './assets/comics-13/props-5.webp'],
+          ['道具 06', './assets/comics-13/props-6.webp'],
+          ['道具 07', './assets/comics-13/props-7.webp'],
+          ['道具 08', './assets/comics-13/props-8.webp'],
+          ['道具 09', './assets/comics-13/props-9.webp'],
+          ['道具 10', './assets/comics-13/props-10.webp'],
+          ['道具 11', './assets/comics-13/props-11.webp'],
+          ['道具 12', './assets/comics-13/props-12.webp'],
+          ['道具 13', './assets/comics-13/props-13.webp'],
+        ],
+        scenes: [
+          ['场景 01', './assets/comics-13/scenes-1.webp'],
+          ['场景 02', './assets/comics-13/scenes-2.webp'],
+          ['场景 03', './assets/comics-13/scenes-3.webp'],
+          ['场景 04', './assets/comics-13/scenes-4.webp'],
+        ],
+      }],
+      ['鬼怪求亲', './assets/video-covers/comics-14-ep-2.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/comics-14-ep-2-player.webp',
+        category: 'drama', mediaRatio: 720/1280,
+        chapters: [
+          ['第 2 集', { intro: '夜里，鬼怪循着歌声找到一间破屋，执意要知道是谁在唱。女子朝窗外的粉袍男子一指，自己收下财宝离开。可那男子一开嗓，连跟随鬼怪的小鬼都听出了不对。鬼怪终于找到真正的歌声主人，女子原以为只要瞒过这一晚便能脱身，没想到对方竟开口要她做新娘。', playback: { source: './assets/comics-14/ep-2.mp4' } }],
+          ['第 3 集', { intro: '鬼怪换上绣袍、戴上黑笠，带着抬礼的小鬼来到女子家门前，郑重其事地求亲。女子一心想把这门亲事推掉，向老妇讨教，备下红豆、盐和符咒。偏偏她拿出的驱鬼符，在鬼怪眼里又成了定情物。两个人把同一份心意猜向相反的方向，这场求亲也愈发难以收场。', playback: { source: './assets/comics-14/ep-3.mp4' } }],
+        ],
+        characters: [
+          ['女主', './assets/comics-14/characters-1.webp'],
+          ['鬼怪-长角夜间造型', './assets/comics-14/characters-2.webp'],
+          ['鬼怪-黑笠求亲造型', './assets/comics-14/characters-3.webp'],
+          ['粉袍男子', './assets/comics-14/characters-4.webp'],
+          ['绿发小鬼', './assets/comics-14/characters-5.webp'],
+          ['红发胖小鬼', './assets/comics-14/characters-6.webp'],
+          ['老妇', './assets/comics-14/characters-7.webp'],
+          ['洗衣村妇代表', './assets/comics-14/characters-8.webp'],
+          ['屋檐小红发鬼', './assets/comics-14/characters-9.webp'],
+          ['植物头饰小鬼', './assets/comics-14/characters-10.webp'],
+        ],
+        props: [
+          ['粗布财宝袋', './assets/comics-14/props-1.webp'],
+          ['金银财宝组', './assets/comics-14/props-2.webp'],
+          ['鬼怪珠串黑笠', './assets/comics-14/props-3.webp'],
+          ['粉袍男子黑笠', './assets/comics-14/props-4.webp'],
+          ['婚礼红箱', './assets/comics-14/props-5.webp'],
+          ['圆藤篮与白布', './assets/comics-14/props-6.webp'],
+          ['木洗衣棒', './assets/comics-14/props-7.webp'],
+          ['深木红豆盆', './assets/comics-14/props-8.webp'],
+          ['红豆小堆', './assets/comics-14/props-9.webp'],
+          ['盐粒小堆', './assets/comics-14/props-10.webp'],
+          ['黄纸符', './assets/comics-14/props-11.webp'],
+          ['洗衣白布', './assets/comics-14/props-12.webp'],
+        ],
+        scenes: [
+          ['夜间破屋-垂直俯视', './assets/comics-14/scenes-1.webp'],
+          ['夜间破屋-斜上方45度', './assets/comics-14/scenes-2.webp'],
+          ['暮色山路-垂直俯视', './assets/comics-14/scenes-3.webp'],
+          ['暮色山路-斜上方45度', './assets/comics-14/scenes-4.webp'],
+          ['晴日村路-垂直俯视', './assets/comics-14/scenes-5.webp'],
+          ['晴日村路-斜上方45度', './assets/comics-14/scenes-6.webp'],
+          ['溪边洗衣处-垂直俯视', './assets/comics-14/scenes-7.webp'],
+          ['溪边洗衣处-斜上方45度', './assets/comics-14/scenes-8.webp'],
+          ['草屋院落与门廊-垂直俯视', './assets/comics-14/scenes-9.webp'],
+          ['草屋院落与门廊-斜上方45度', './assets/comics-14/scenes-10.webp'],
+          ['土墙互动区-垂直俯视', './assets/comics-14/scenes-11.webp'],
+          ['土墙互动区-斜上方45度', './assets/comics-14/scenes-12.webp'],
+          ['屋檐围观区-垂直俯视', './assets/comics-14/scenes-13.webp'],
+          ['屋檐围观区-斜上方45度', './assets/comics-14/scenes-14.webp'],
+        ],
+      }],
+      ['初恋成了顶流后回来了', './assets/video-covers/comics-15-ep-2.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/comics-15-ep-2-player.webp',
+        category: 'drama', mediaRatio: 1930/1080,
+        chapters: [
+          ['第 2 集', { intro: '十年没有联系的初恋，在拍摄现场以制作人和当红演员的身份重逢。他记得她的号码，想再联系，她却记得这些年他一次都没打过。摄制组随即把济州外景交给她负责，两人还得继续共事。雨夜里，她坐在车中读到一则新闻，才知道他的名字与父亲当年的一桩旧案相连。', playback: { source: './assets/comics-15/ep-2.mp4' } }],
+          ['第 3 集', { intro: '摄制组来到海岸拍外景。她在监看区留意现场，他作为演员在车旁配合拍摄，两个人隔着镜头和工作人员，各自守着自己的位置。另一名年轻男子也来到她身边。到了夜里，剧组围坐聚餐，白天分处镜头两端的旧恋人此刻坐在邻座，十年未见后的距离忽然只剩一张餐桌。', playback: { source: './assets/comics-15/ep-3.mp4' } }],
+        ],
+        characters: [
+          ['韩剧男青年四视图造型参考-4', './assets/comics-15/characters-1.webp'],
+          ['韩系女性四格造型参考', './assets/comics-15/characters-2.webp'],
+          ['黑夹克男主四视图-3', './assets/comics-15/characters-3.webp'],
+          ['黑帽工作人员四视图-1', './assets/comics-15/characters-4.webp'],
+          ['黑帽眼镜剧组成员四视图-2', './assets/comics-15/characters-5.webp'],
+        ],
+        props: [
+          ['白色外带纸杯六视图-7', './assets/comics-15/props-1.webp'],
+          ['白色员工证挂绳正交六视图-6', './assets/comics-15/props-2.webp'],
+          ['挂绳卡片六视图-9', './assets/comics-15/props-3.webp'],
+          ['黑色平板六视图-1', './assets/comics-15/props-4.webp'],
+          ['黑色头戴式耳机六视图-8', './assets/comics-15/props-5.webp'],
+          ['深灰跨界SUV六视图-5', './assets/comics-15/props-6.webp'],
+          ['透明韩国小酒杯六视图-2', './assets/comics-15/props-7.webp'],
+          ['哑光黑色对讲机六视图-3', './assets/comics-15/props-8.webp'],
+          ['制作监视器六视图-4', './assets/comics-15/props-9.webp'],
+        ],
+        scenes: [
+          ['白色摄影棚全景-6', './assets/comics-15/scenes-1.webp'],
+          ['纯正俯视的写实场景-12', './assets/comics-15/scenes-2.webp'],
+          ['海岸公路车辆拍摄现场-4', './assets/comics-15/scenes-3.webp'],
+          ['海湾海滩剧组拍摄现场-8', './assets/comics-15/scenes-4.webp'],
+          ['暖灯映照的演员化妆间-10', './assets/comics-15/scenes-5.webp'],
+          ['暖光青铜电梯厅-5', './assets/comics-15/scenes-6.webp'],
+          ['暖灰门框长廊-2', './assets/comics-15/scenes-7.webp'],
+          ['日光下的影视制作会议室-7', './assets/comics-15/scenes-8.webp'],
+          ['夜色暖灯下的韩式长桌-3', './assets/comics-15/scenes-9.webp'],
+          ['雨夜轿车后排-9', './assets/comics-15/scenes-10.webp'],
+          ['正上方俯视全景布局-11', './assets/comics-15/scenes-11.webp'],
+          ['B2地下车库斜俯视-1', './assets/comics-15/scenes-12.webp'],
+        ],
+      }],
+      // 商业广告预留空位：按序号占位，待补本地 mp4 / 封面后替换为完整作品数据
+      ['宫主玉妆皂剧情广告', './assets/video-covers/no-14-yuzhuang-soap.webp', 16/9, 'brand', { playerPoster: './assets/video-covers/no-14-yuzhuang-soap-player.webp',
+        intro: '古街上，酱鸭摊主正摇扇叫卖，一位青衣姑娘在摊前停下，开口却说自己想买一样「洗了很舒服」的东西。摊主听岔了，以为她要洗酱板鸭，连忙劝她别把香味洗掉。直到姑娘说起身上的油腻，两人才对上话。镜头从挂满酱鸭的摊位转到水流中的宫主玉妆皂，揭开这场误会。',
+        category: 'commercial',
+        characters: [
+          ["酱板鸭摊主古装四宫格", "./assets/supplement-16/characters-39.webp"],
+          ["青衣姑娘四宫格", "./assets/supplement-16/characters-40.webp"],
+        ],
+        props: [
+          ["象牙白香皂六视图", "./assets/supplement-16/props-38.webp"],
+        ],
+        scenes: [
+          ["古街酱板鸭摊位-2", "./assets/supplement-16/scenes-32.webp"],
+          ["古装市集街巷全景-1", "./assets/supplement-16/scenes-33.webp"],
+          ["暖光古风香皂静物台-3", "./assets/supplement-16/scenes-34.webp"],
+          ["朱灯拱门古巷俯瞰-5", "./assets/supplement-16/scenes-35.webp"],
+          ["正俯视酱板鸭摊位全景-4", "./assets/supplement-16/scenes-36.webp"],
+          ["正俯视香皂静物台-6", "./assets/supplement-16/scenes-37.webp"],
+        ],
+        mediaRatio: 9/16,
+        playback: { source: './no-14-yuzhuang-soap.mp4', shareUrl: 'https://www.kuaishou.com/f/X8CFz1Gehzrn20t' },
+      }],
+      ['Chang 苏打水拳馆广告', './assets/video-covers/no-15-chang-soda.webp', 16/9, 'brand', { playerPoster: './assets/video-covers/no-15-chang-soda-player.webp',
+        intro: '暖光照进旧拳馆，一名缠着手带的年轻拳手连续出拳，终于停下来，靠在沙袋上喘口气。休息桌上放着一瓶 Chang 苏打水，他撬开金色瓶盖，气泡从瓶口涌起。喝过几口，他把玻璃瓶放回桌面，重新绕着沙袋移动。片尾，瓶子留在前景，身后的拳手又打起了自己的节奏。',
+        category: 'commercial',
+        props: [
+          ["训练沙袋", "./assets/supplement-17/props-45.webp"],
+          ["苏打水玻璃瓶", "./assets/supplement-17/props-46.webp"],
+          ["金色瓶盖", "./assets/supplement-17/props-47.webp"],
+        ],
+        characters: [
+          ["拳馆运动员", "./assets/supplement-17/characters-44.webp"],
+        ],
+        scenes: [
+          ["沙袋训练区-垂直俯视", "./assets/supplement-17/scenes-41.webp"],
+          ["沙袋训练区-斜上方45度", "./assets/supplement-17/scenes-42.webp"],
+          ["桌面休息区-斜上方45度", "./assets/supplement-17/scenes-43.webp"],
+        ],
+        mediaRatio: 9/16,
+        playback: { source: './no-15-chang-soda.mp4', shareUrl: 'https://www.kuaishou.com/f/X8WKAkRgSLfe2dP' },
+      }],
+      ['薰衣草护发油广告', './assets/video-covers/no-16-lavender-hair-oil.webp', 16/9, 'brand', { playerPoster: './assets/video-covers/no-16-lavender-hair-oil-player.webp',
+        intro: '卧室的木桌前，一名女生对着镜头举起刚发现的护发油。她旋开琥珀色瓶身上的滴管，把浅金色油液滴在掌心，先闻一闻薰衣草香，再从湿发中段抹到发梢。等头发吹干，她侧过身展示波浪卷的光泽和蓬松感，用一次完整的居家护理讲清这瓶油怎么用、用起来有什么感受。',
+        category: 'commercial',
+        props: [
+          ["护发油瓶 · 正背面", "./assets/supplement-18/props-56.webp"],
+          ["护发油瓶 · 瓶身视图", "./assets/supplement-18/props-57.webp"],
+          ["卧室木桌", "./assets/supplement-18/props-58.webp"],
+          ["滴管与护发油质地", "./assets/supplement-18/props-59.webp"],
+        ],
+        characters: [
+          ["护理前人物造型", "./assets/supplement-18/characters-54.webp"],
+          ["护理后人物造型", "./assets/supplement-18/characters-55.webp"],
+        ],
+        scenes: [
+          ["卧室桌前-垂直俯视", "./assets/supplement-18/scenes-48.webp"],
+          ["卧室桌前-斜上方45度", "./assets/supplement-18/scenes-49.webp"],
+          ["湿发护理居室-垂直俯视", "./assets/supplement-18/scenes-50.webp"],
+          ["湿发护理居室-斜上方45度", "./assets/supplement-18/scenes-51.webp"],
+          ["干发展示居室-垂直俯视", "./assets/supplement-18/scenes-52.webp"],
+          ["干发展示居室-斜上方45度", "./assets/supplement-18/scenes-53.webp"],
+        ],
+        mediaRatio: 9/16,
+        playback: { source: './no-16-lavender-hair-oil.mp4', shareUrl: 'https://www.kuaishou.com/f/X9OzSH6nl5bOqJa' },
+      }],
+      ['游戏剧情广告', './assets/video-covers/no-17-comeback.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/no-17-comeback-player.webp', intro: '衣着落魄的年轻人决心在商场上翻身。中介递来一份收购方案，对手随后开出小额和解条件，他选择继续谈判。等兄长提出让他回去打工，手里的筹码已经变了。短片把每个转折做成手游选择题，让不断变化的资金和影响力数值，记录他从听人开价到自己坐上谈判桌的过程。',
+        category: 'commercial', mediaRatio: 9/16, playback: { source: './no-17-comeback.mp4' },
+        characters: [
+          ['白衬衫背带男子', './assets/no-17/characters-01.webp'],
+          ['黑衬衫男子', './assets/no-17/characters-02.webp'],
+          ['工装男子', './assets/no-17/characters-03.webp'],
+          ['红发女子', './assets/no-17/characters-04.webp'],
+          ['棕色西装男子', './assets/no-17/characters-05.webp'],
+          ['黑发西装男子', './assets/no-17/characters-06.webp'],
+          ['眼镜西装男子', './assets/no-17/characters-07.webp'],
+        ],
+        props: [
+          ['黑色西装', './assets/no-17/props-01.webp'],
+          ['票据', './assets/no-17/props-02.webp'],
+          ['锁屏手机', './assets/no-17/props-03.webp'],
+          ['资讯界面手机', './assets/no-17/props-04.webp'],
+          ['金属打火机', './assets/no-17/props-05.webp'],
+          ['香烟', './assets/no-17/props-06.webp'],
+          ['腕表', './assets/no-17/props-07.webp'],
+        ],
+        scenes: [
+          ['木饰面办公室', './assets/no-17/scenes-01.webp'],
+          ['夜间码头', './assets/no-17/scenes-02.webp'],
+          ['落地窗会议室', './assets/no-17/scenes-03.webp'],
+          ['办公区布局', './assets/no-17/scenes-04.webp'],
+          ['接待大厅（一）', './assets/no-17/scenes-05.webp'],
+          ['接待大厅（二）', './assets/no-17/scenes-06.webp'],
+          ['办公室俯视', './assets/no-17/scenes-07.webp'],
+          ['办公区俯视', './assets/no-17/scenes-08.webp'],
+          ['接待大厅俯视', './assets/no-17/scenes-09.webp'],
+          ['会议室俯视', './assets/no-17/scenes-10.webp'],
+        ],
+      }],
+      ['AI信息流广告', './assets/video-covers/no-18-fliggy.webp', 16/9, 'learn', { playerPoster: './assets/video-covers/no-18-fliggy-player.webp', intro: '一位手捧桃子的女仙人嫌天庭的日子太清淡，念叨着要下凡找点人间烟火。话音刚落，她已换上度假装，躺进神仙居的山景客房。她从床边走到摆满饭菜的窗前餐桌，一边体验酒店，一边介绍晚餐和景区游玩的套餐。片中的酒店也就成了这位仙人为自己挑中的人间洞府。',
+        category: 'commercial', mediaRatio: 9/16, playback: { source: './no-18-fliggy.mp4' },
+        characters: [
+          ['古装口播人物', './assets/no-18/characters-01.webp'],
+          ['现代装口播人物', './assets/no-18/characters-02.webp'],
+        ],
+        props: [
+          ['鲜桃', './assets/no-18/props-01.webp'],
+        ],
+        scenes: [
+          ['客房全景', './assets/no-18/scenes-01.webp'],
+          ['客房俯视', './assets/no-18/scenes-02.webp'],
+          ['山景卧室', './assets/no-18/scenes-03.webp'],
+          ['山景卧室俯视', './assets/no-18/scenes-04.webp'],
+          ['窗边餐桌', './assets/no-18/scenes-05.webp'],
+          ['窗边餐桌俯视', './assets/no-18/scenes-06.webp'],
+          ['沙发口播区', './assets/no-18/scenes-07.webp'],
+          ['沙发口播区俯视', './assets/no-18/scenes-08.webp'],
+        ],
+      }],
+      ['车架产品广告', './no-20-frame.webp', 16/9, 'learn', { intro: '黑底上，一圈冷光先勾出 NEOHUBS 车载支架的轮廓，随后点亮磁吸面板。镜头贴近球形转轴和防滑纹理，再将零件逐层拆开，展示支架如何调节高度与角度。进入真实车厢后，一只手把手机吸附到面板上，从竖屏切换到横屏，让先前看到的结构在夜间导航中派上用场。',
+        category: 'commercial',
+        characters: [
+          ['C01_深色夹克驾驶员_四宫格', './assets/tvc-21/characters-1.webp'],
+        ],
+        scenes: [
+          ['S01_黑灰渐变产品摄影棚_45度', './assets/tvc-21/scenes-1.webp'],
+          ['S01_黑灰渐变产品摄影棚_90度俯视', './assets/tvc-21/scenes-2.webp'],
+          ['S02_阴天日间车内座舱_90度俯视', './assets/tvc-21/scenes-3.webp'],
+          ['S03_城市夜间车内座舱_90度俯视', './assets/tvc-21/scenes-4.webp'],
+          ['S04_窗外阴天山谷公路_45度', './assets/tvc-21/scenes-5.webp'],
+          ['S04_窗外阴天山谷公路_90度俯视', './assets/tvc-21/scenes-6.webp'],
+          ['S05_窗外蓝调夜间城市街道_45度', './assets/tvc-21/scenes-7.webp'],
+          ['S05_窗外蓝调夜间城市街道_90度俯视', './assets/tvc-21/scenes-8.webp'],
+        ],
+        props: [
+          ['P01_NEOHUBS 磁吸无线充电支架_六宫格', './assets/tvc-21/props-1.webp'],
+          ['P02_银边黑色智能手机_六宫格', './assets/tvc-21/props-2.webp'],
+        ],
+        playback: { source: './no-20-frame.mp4' } }],
+      ['Video Editor', 'hf_20261110_223913_74dc89fd-5948-4da9-8749-3bcd3f40fd8d', 16/9, 'build'],
+      ['Card Story', 'hf_20261108_020030_b8d50a01-c927-44a4-ad51-ab48c283c9d5', 16/10, 'learn'],
+      ['Year Recap', 'hf_20261107_001441_a517a376-cfaa-415e-95d8-ea8b61c1727c', 16/10, 'learn'],
+      ['Future Fashion', 'hf_20261106_084953_1d74b316-6fa3-4558-a532-462e7ae8d559', 16/10, 'brand'],
+      ['VHS Archive', 'hf_20261105_045553_51e4ba42-a8a4-4702-ad5f-18c0e2a5ba85', 16/9, 'learn'],
+      ['Moss Island', 'hf_20261106_032528_99eb9a00-a553-40b6-8b97-017e918971c6', 16/9, 'build'],
+      ['Outfit Carousel', 'hf_20261105_051536_4f458170-47a1-440e-a08c-8ed434394ce8', 16/9, 'brand'],
+    ].map(([title, poster, ratio, world, options = {}]) => {
+      const { mediaRatio = ratio, category, chapters, playback, placeholder, ...details } = options;
+      const localPoster = poster?.startsWith('./');
+      const source = poster && (localPoster ? poster : assetBase + poster + '.png');
+      return {
+        title, ratio, mediaRatio, world, source, category, chapters, playback, placeholder, details,
+        poster: source && (localPoster ? source : imageProxy(source, 720)),
+      };
+    });
+    const videoCategories = {
+      all: { label: '全部', types: '' },
+      commercial: { label: '商业广告', types: '品牌 TVC、产品广告、种草视频、信息流广告、品牌宣传片' },
+      drama: { label: '剧情影视', types: 'AI 短剧、漫剧、真人短片、微电影、悬疑与科幻短片' },
+    };
+    const designCategories = {
+      all: { label: '全部', types: '' },
+      branding: { label: '品牌与营销视觉', types: '品牌全案、LOGO / VI、品牌 KV、活动主视觉、线下活动物料', focus: '品牌理解、创意策划、视觉系统设计' },
+      concept: { label: 'IP 与概念设计', types: 'IP 角色、人物资产、场景概念、道具设定、插画、字体设计', focus: '原创能力、角色设计、风格控制与一致性' },
+      portrait: { label: '海报设计', types: '创意海报、活动主视觉、产品海报', focus: '版式、字体与色彩' },
+      app: { label: 'App 制作', types: 'Android 应用' },
+    };
+    const orientationOrder = ratio => ratio > 1 ? 0 : ratio === 1 ? 1 : 2;
+    const videoWorks = sites.flatMap((site, index) => site.category ? [index] : [])
+      .sort((a, b) => Number(sites[a].category !== 'commercial') - Number(sites[b].category !== 'commercial')
+        || Number(sites[b].title === '车架产品广告') - Number(sites[a].title === '车架产品广告')
+        || orientationOrder(sites[a].mediaRatio) - orientationOrder(sites[b].mediaRatio));
+    const pawpawArtwork = [
+      ['22+', '打工仔主题海报'],
+      ['23', '角色设定'],
+      ['24', '配色和角色四视图'],
+      ['25', '自拍、弹吉他和健身插画'],
+      ['25+', '打工日常表情与动作'],
+      ['26', '阅读场景插画'],
+      ['27', '篮球场景插画'],
+      ['27+', '眼罩、抱枕与毛绒玩偶'],
+      ['28', '手提袋、收纳包与零钱包'],
+      ['29', '果汁易拉罐包装设计'],
+      ['29+', '泡澡结尾图'],
+    ].map(([name, description]) => [`PAWPAW ${description}`, `assets/design-ip/pawpaw/${name}.webp`]);
+    const jiaoxingArtwork = [
+      ['11', '品牌标志'],
+      ['12', '品牌定位'],
+      ['13', '品牌理念与主视觉'],
+      ['14', '品牌色彩与招牌应用'],
+      ['15', '品牌形象与可颂主视觉'],
+      ['16', '品牌海报'],
+      ['17', '品牌视觉系统'],
+      ['18', '开业活动与推广物料'],
+      ['19', '包装与品牌物料'],
+      ['20', '门店空间应用'],
+      ['21', '感谢页'],
+    ].map(([name, description]) => [`酵醒社 ${description}`, `assets/design-brand/jiaoxing/${name}.webp`]);
+    const posterArtwork = [
+      ['spring-life', '热爱生活的人不会被春天冷落'],
+      ['lucky-cider', '今日宜西打酒'],
+      ['impact', 'IMPACT'],
+      ['grassland-tickets', '草原入场券'],
+      ['mirror-growth', '镜像生长'],
+      ['inspiration', '聚起就有灵感'],
+      ['at-sunset', '昼短情长'],
+      ['canned-pet-snack', '清新罐'],
+      ['red-game', '有感运动会'],
+      ['spring-preface', '春光作序'],
+      ['nalati', '那拉提'],
+      ['listen-with-me', 'Listen to Song with Me?'],
+      ['hold-your-vision', 'Hold Your Vision'],
+      ['hope-falling', 'Hope Falling Like Rain'],
+      ['eurydice-by-the-sea', '海边的欧律狄刻'],
+    ].map(([name, title]) => [`${title}海报`, `assets/design-portrait/posters/${name}.webp`]);
+    const designProjectContents = {
+      app: {
+        title: 'ColorKit · 色彩实验室',
+        artwork: [['ColorKit Android 设计工作台', 'assets/design-app/colorkit.webp']],
+        appUrl: 'https://wwwc-os.github.io/colorkit-download/',
+        summary: '一款面向设计师的 Android 配色工具，可在设计工作台预览色板、调整文字对比度，并导出 CSS 变量。'
+      },
+      branding: { title: '酵醒社', artwork: jiaoxingArtwork },
+      concept: { title: 'PAWPAW', artwork: pawpawArtwork },
+      portrait: {
+        artwork: [
+          ...posterArtwork,
+          ["岩烧乳酪包横幅海报", "assets/design-portrait/banners/05.webp", "banner"],
+          ["白天与落日横幅海报", "assets/design-portrait/banners/06.webp", "banner"],
+          ["树莓奶酪菠萝包横幅海报", "assets/design-portrait/banners/07.webp", "banner"],
+          ["落日启程横幅海报", "assets/design-portrait/banners/08.webp", "banner"],
+          ["咖啡与甜点横幅海报", "assets/design-portrait/banners/coffee-dessert.webp", "banner"],
+          ["焕亮新肌横幅海报", "assets/design-portrait/banners/lumiera.webp", "banner"],
+        ],
+        artworkGrid: true,
+        cover: 'assets/design-portrait/poster-cover.webp',
+        mediaRatio: 1080 / 1528,
+      },
+    };
+    const designProjects = Object.entries(designCategories)
+      .filter(([category]) => category !== 'all')
+      .map(([category, { label }]) => {
+        const content = designProjectContents[category];
+        const poster = content?.cover ?? content?.artwork[0][1];
+        return {
+          title: label, category, placeholder: !content, world: 'learn', ratio: 16 / 9, mediaRatio: 16 / 9,
+          ...content, poster, source: poster,
+        };
+      });
+    const richangArtwork = [
+  [
+    "日尝 标志展示",
+    "assets/design-brand/richang/01.webp"
+  ],
+  [
+    "日尝 品牌IP动作",
+    "assets/design-brand/richang/02.webp"
+  ],
+  [
+    "日尝 系列海报",
+    "assets/design-brand/richang/03.webp"
+  ],
+  [
+    "日尝 品牌字体",
+    "assets/design-brand/richang/04.webp"
+  ],
+  [
+    "日尝 品牌配色",
+    "assets/design-brand/richang/05.webp"
+  ],
+  [
+    "日尝 品牌主视觉",
+    "assets/design-brand/richang/06.webp"
+  ],
+  [
+    "日尝 标志组合",
+    "assets/design-brand/richang/07.webp"
+  ],
+  [
+    "日尝 包装与名片",
+    "assets/design-brand/richang/08.webp"
+  ],
+  [
+    "日尝 品牌物料",
+    "assets/design-brand/richang/09.webp"
+  ],
+  [
+    "日尝 饮品杯托",
+    "assets/design-brand/richang/10.webp"
+  ],
+  [
+    "日尝 11",
+    "assets/design-brand/richang/11.webp"
+  ],
+  [
+    "日尝 12",
+    "assets/design-brand/richang/12.webp"
+  ],
+  [
+    "日尝 珊瑚橙日尝品牌致谢海报",
+    "assets/design-brand/richang/13.webp"
+  ]
+];
+    designProjects.splice(1, 0, {
+      title: "日尝", category: "branding", world: "learn", ratio: 16 / 9, mediaRatio: 16 / 9,
+      artwork: richangArtwork, poster: richangArtwork[0][1], source: richangArtwork[0][1],
+    });
+    const introPlaceholder = { title: '', placeholder: true, world: 'learn', ratio: 16 / 9, mediaRatio: 16 / 9 };
+    const galleryProjects = [...sites, ...designProjects, introPlaceholder];
+    const designWorks = designProjects.map((_, index) => sites.length + index);
+    const openingCovers = [...videoWorks.map(index => sites[index]), ...designProjects].filter(site => site.poster);
+    const ringSlots = 20;
+    const ringSpacing = 360 / ringSlots;
+
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const all = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+    const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+    const mod = (value, range) => ((value % range) + range) % range;
+    const normalizeAngle = value => mod(value + 180, 360) - 180;
+    const rad = degrees => degrees * Math.PI / 180;
+    const pad = value => String(value).padStart(2, '0');
+    const elapsedSince = time => performance.now() - time;
+    const root = document.documentElement;
+    const home = $('#view-gallery');
+    const about = $('#view-about');
+    const videoFilters = $('.video-filters');
+    const designFilters = $('.design-filters');
+    const videoCount = $('.video-count');
+    const videoInstructions = $('.video-instructions');
+    const videoEmpty = $('.video-empty');
+    const frame = $('.world-frame', home);
+    const aboutFrame = $('.world-frame', about);
+    const wall = $('.wall');
+    const lens = $('.lens');
+    const ring = $('.ring');
+    const videoHeading = $('#video-heading');
+    const designHeading = $('#design-heading');
+    const aboutHeading = $('#about-heading');
+    for (const button of document.querySelectorAll('.contact-copy')) {
+      const status = button.querySelector('small');
+      let timer;
+      button.addEventListener('click', async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          status.textContent = '已复制';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(button.querySelector('span'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch {}
+          status.textContent = copied ? '已复制' : '请手动复制';
+          if (copied) selection.removeAllRanges();
+        }
+        timer = setTimeout(() => { status.textContent = '复制'; }, 2200);
+      });
+    }
+    const sectionNavigation = $('.section-navigation');
+    const sectionSteps = all('.section-step', sectionNavigation);
+    const loader = $('.loader');
+    const loaderName = $('.loader-name');
+    const projectDialog = $('.project-dialog');
+    const projectTitle = $('.project-title');
+    const projectKind = $('.project-kind');
+    const projectMedia = $('.project-media');
+    const projectPlayback = $('.project-playback');
+    const projectVideoFrame = $('.project-media', projectPlayback);
+    const projectVideo = $('.project-video', projectPlayback);
+    const transport = $('.transport', projectPlayback);
+    const playButton = $('[data-play]', transport);
+    const muteButton = $('[data-mute]', transport);
+    const seek = $('input', transport);
+    const clockText = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+    function setControl(button, active, label) {
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+    document.addEventListener('fullscreenchange', () => {
+      const active = document.fullscreenElement === projectPlayback;
+      setControl(transport.querySelector('[data-full]'), active, active ? '退出全屏' : '全屏');
+    });
+    function syncTransport() {
+      const duration = Number.isFinite(projectVideo.duration) ? projectVideo.duration : 0;
+      setControl(playButton, !projectVideo.paused, projectVideo.paused ? '播放' : '暂停');
+      setControl(muteButton, projectVideo.muted, projectVideo.muted ? '取消静音' : '静音');
+      seek.disabled = !duration;
+      seek.value = duration ? 1000 * projectVideo.currentTime / duration : 0;
+      paintSeek();
+      $('output', transport).textContent = clockText(projectVideo.currentTime || 0) + ' / ' + clockText(duration);
+    }
+    function togglePlayback() {
+      if (projectVideo.paused) projectVideo.play().catch(syncTransport);
+      else projectVideo.pause();
+    }
+    playButton.onclick = projectVideo.onclick = togglePlayback;
+    muteButton.onclick = () => { projectVideo.muted = !projectVideo.muted; };
+    function paintSeek() {
+      seek.style.setProperty("--played", (100 * seek.value / seek.max) + "%");
+    }
+    seek.oninput = () => { paintSeek(); if (Number.isFinite(projectVideo.duration)) projectVideo.currentTime = projectVideo.duration * seek.value / 1000; };
+    $('[data-full]', transport).onclick = () => document.fullscreenElement ? document.exitFullscreen() : projectPlayback.requestFullscreen();
+    for (const event of ['timeupdate','durationchange','emptied','play','pause','volumechange']) projectVideo.addEventListener(event, syncTransport);
+    const projectVideoSource = $('.project-video-source', projectPlayback);
+    const projectVideoLink = $('a', projectVideoSource);
+    const projectArtwork = $('.project-artwork');
+    const projectChapters = $('.project-chapters');
+    const projectTabList = $('.project-tabs');
+    const placeholderDetails = $('.project-placeholder-details');
+    const projectTabs = all('[role="tab"]', projectTabList);
+    const projectPanels = projectTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(pointer: fine)');
+    const sceneVideos = { gallery: $('.scene video', home), about: $('.scene video', about) };
+    const introStart = performance.now();
+    const timings = { formation: 2600, ringHold: 550, timeout: 9000, expansion: 1900 };
+    let view;
+    let activeCategory;
+    let activeIndices = videoWorks;
+    let highlightedCategory;
+    let phase = 'loading';
+    let revealAt = 0;
+    let postersLoaded = 0;
+    let formation = 0;
+    let expansion = 0;
+    let projectSite;
+    let projectChapter;
+
+    function bezier(x1, y1, x2, y2) {
+      const axis = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t ** 2 * b + t ** 3;
+      return x => {
+        let low = 0;
+        let high = 1;
+        for (let i = 0; i < 16; i++) {
+          const middle = (low + high) / 2;
+          if (axis(middle, x1, x2) < x) low = middle;
+          else high = middle;
+        }
+        return axis((low + high) / 2, y1, y2);
+      };
+    }
+
+    const expandEase = bezier(.5, 0, .15, 1);
+    const countEase = bezier(.22, 1, .36, 1);
+
+    function spring(value, stiffness, damping, mass = 1) {
+      return { value, target: value, speed: 0, stiffness, damping, mass };
+    }
+
+    function stepSpring(item, seconds) {
+      if (motion.matches) {
+        item.value = item.target;
+        item.speed = 0;
+        return item.value;
+      }
+      const steps = Math.max(1, Math.ceil(seconds / (1 / 120)));
+      const dt = seconds / steps;
+      for (let i = 0; i < steps; i++) {
+        const force = (item.target - item.value) * item.stiffness - item.speed * item.damping;
+        item.speed += force / item.mass * dt;
+        item.value += item.speed * dt;
+      }
+      if (Math.abs(item.value - item.target) < .001 && Math.abs(item.speed) < .001) {
+        item.value = item.target;
+        item.speed = 0;
+      }
+      return item.value;
+    }
+
+    function makeWords(container, words, startDelay, step) {
+      words.forEach((word, index) => {
+        const mask = document.createElement('span');
+        const inner = document.createElement('span');
+        mask.className = 'mask';
+        mask.style.setProperty('--delay', `${startDelay + step * index}s`);
+        inner.textContent = word;
+        mask.append(inner);
+        container.append(mask);
+      });
+    }
+
+    function addCategoryLinks(nav, section, categories) {
+      return Object.entries(categories).map(([key, {label}]) => {
+        const link = document.createElement('a');
+        link.href = key === 'all' && section === 'design' ? '#design' : `#${section}/${key}`;
+        link.dataset.go = section;
+        link.dataset.category = key;
+        link.textContent = label;
+        nav.append(link);
+        return link;
+      });
+    }
+
+    makeWords(videoHeading, ['视频', '作品'], .05, .055);
+    makeWords(aboutHeading, ['谷', '英铭'], .1, .06);
+    makeWords(designHeading, ['设计', '作品'], .05, .055);
+    const videoLinks = addCategoryLinks(videoFilters, 'video', videoCategories);
+    const designLinks = addCategoryLinks(designFilters, 'design', designCategories);
+    const galleries = {
+      video: { heading: videoHeading, filters: videoFilters, links: videoLinks, categories: videoCategories, works: videoWorks },
+      design: { heading: designHeading, filters: designFilters, links: designLinks, categories: designCategories, works: designWorks },
+    };
+
+    const backPetals = [[4,14,9,29,0],[14,4,7,34,-12],[24,26,8,31,-21],[36,10,6,37,-5],[46,30,9,27,-16],[56,6,7,33,-27],[66,20,8,30,-9],[76,2,6,36,-24],[86,24,9,28,-3],[94,12,7,35,-18],[30,44,6,39,-31],[60,40,7,32,-13]];
+    const frontPetals = [[10,50,14,23,-6],[40,62,12,26,-19],[70,56,16,21,-11],[88,46,13,24,-2],[52,70,11,28,-23]];
+    const moteData = [[8,62,10,14,-2],[18,40,6,18,-9],[27,70,14,16,-5],[36,52,8,20,-13],[44,30,5,17,-3],[53,66,12,15,-11],[61,44,7,19,-7],[69,74,16,14,-1],[77,36,6,21,-15],[85,58,11,16,-8],[92,46,7,18,-4],[13,82,9,22,-17],[48,84,13,17,-6],[72,22,5,23,-19]];
+
+    function populateParticles(layer, data, front = false, motes = false) {
+      data.forEach(([left, top, size, duration, delay], index) => {
+        const particle = document.createElement('span');
+        particle.className = motes ? 'mote' : 'petal';
+        particle.style.cssText = `left:${left}%;top:${top}%;width:${size}px;height:${size * (motes ? 1 : .62)}px;--duration:${duration}s;--wait:${delay}s`;
+        if (!motes) {
+          const white = front ? index === 1 || index === 2 : index % 2 === 0;
+          particle.style.backgroundColor = white ? '#fff' : '#d6eef3';
+          particle.classList.toggle('mirror', index % 3 === 0);
+        }
+        layer.append(particle);
+      });
+    }
+
+    populateParticles($('.pt-back', home), backPetals);
+    populateParticles($('.pt-front', home), frontPetals, true);
+    populateParticles($('.pt-back', about), backPetals);
+    populateParticles($('.pt-front', about), frontPetals, true);
+    populateParticles($('.motes', home), moteData, false, true);
+
+    function setPoster(img, proxy, original) {
+      img.onerror = () => {
+        img.onerror = () => { img.style.visibility = 'hidden'; };
+        img.src = original;
+      };
+      img.style.visibility = '';
+      img.src = proxy;
+    }
+
+    function prepareVideo(video) {
+      video.muted = true;
+      video.addEventListener('playing', () => video.classList.add('is-playing'));
+      video.addEventListener('error', () => video.classList.remove('is-playing'));
+    }
+
+    function setVideo(video, url, shouldPlay) {
+      if (shouldPlay) {
+        if (video.getAttribute('src') !== url) {
+          video.classList.remove('is-playing');
+          video.src = url;
+        }
+        if (video.dataset.wanted !== 'true') video.play().catch(() => {});
+      } else {
+        if (!video.paused) video.pause();
+        if (motion.matches || !url) video.classList.remove('is-playing');
+      }
+      video.dataset.wanted = String(shouldPlay);
+    }
+
+    function renderProjectPlayback(playback) {
+      const { source, shareUrl, embedUrl } = playback ?? {};
+      projectPlayback.hidden = !source && !shareUrl;
+      projectVideoFrame.hidden = !source && !embedUrl;
+      projectVideo.hidden = !source;
+      transport.hidden = !source;
+      const embedded = projectVideoFrame.querySelector('iframe');
+      if (embedUrl && embedded?.getAttribute('src') !== embedUrl) {
+        embedded?.remove();
+        const player = document.createElement('iframe');
+        player.title = projectSite.title + ' · 快手视频';
+        player.allow = 'fullscreen; autoplay';
+        player.allowFullscreen = true;
+        player.style.cssText = 'width:100%;height:100%;border:0;display:block';
+        player.src = embedUrl;
+        projectVideoFrame.append(player);
+      } else if (!embedUrl) embedded?.remove();
+      projectVideoSource.hidden = !shareUrl;
+      if (shareUrl) projectVideoLink.href = shareUrl;
+      else projectVideoLink.removeAttribute('href');
+
+      if (source) {
+        projectVideo.poster = projectSite.details?.playerPoster ?? projectSite.poster ?? '';
+        if (projectVideo.getAttribute('src') !== source) projectVideo.src = source;
+      } else if (projectVideo.hasAttribute('src')) {
+        projectVideo.pause();
+        projectVideo.removeAttribute('src');
+        projectVideo.load();
+      }
+    }
+
+    function selectProjectChapter(index) {
+      projectChapter = projectSite.chapters?.[index]?.[1];
+      for (const button of projectChapters.children) {
+        button.setAttribute('aria-current', String(Number(button.dataset.chapter) === index));
+      }
+      renderProjectPlayback(projectChapter?.playback ?? projectSite.playback);
+      renderProjectDetails(projectSite);
+    }
+
+    function renderProjectChapters(site) {
+      const buttons = (site.chapters ?? []).map(([label], index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'project-chapter';
+        button.dataset.chapter = index;
+        button.textContent = label;
+        return button;
+      });
+      projectChapters.hidden = !buttons.length;
+      projectChapters.replaceChildren(...buttons);
+      selectProjectChapter(0);
+    }
+
+    projectChapters.addEventListener('click', event => {
+      const button = event.target.closest('.project-chapter');
+      if (button && projectSite) selectProjectChapter(Number(button.dataset.chapter));
+    });
+
+    function selectProjectTab(selected) {
+      projectTabs.forEach((tab, index) => {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        projectPanels[index].hidden = !active;
+      });
+    }
+
+    const viewer = document.querySelector('.image-viewer');
+    const largeImage = viewer.querySelector('img');
+    let imageGroup = [];
+    let imageIndex = 0;
+    function showImage(offset) {
+      imageIndex = (imageIndex + offset + imageGroup.length) % imageGroup.length;
+      const selected = imageGroup[imageIndex];
+      largeImage.src = selected.src;
+      largeImage.alt = selected.alt;
+      viewer.querySelector('.viewer-caption').textContent = selected.alt + ' · ' + (imageIndex + 1) + ' / ' + imageGroup.length;
+    }
+    function imageTrigger(image) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'image-trigger';
+      button.classList.toggle('banner', image.classList.contains('poster-banner'));
+      button.setAttribute('aria-label', '放大查看：' + image.alt);
+      button.append(image);
+      button.addEventListener('click', () => {
+        imageGroup = [...button.closest('.project-artwork, .project-gallery').querySelectorAll('img')];
+        imageIndex = imageGroup.indexOf(image);
+        showImage(0);
+        for (const nav of viewer.querySelectorAll('.viewer-prev,.viewer-next')) nav.disabled = imageGroup.length < 2;
+        viewer.showModal();
+      });
+      return button;
+    }
+    viewer.querySelector('.viewer-close').onclick = () => viewer.close();
+    viewer.querySelector('.viewer-prev').onclick = () => showImage(-1);
+    viewer.querySelector('.viewer-next').onclick = () => showImage(1);
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showImage(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    projectDialog.addEventListener('close', () => { if (viewer.open) viewer.close(); projectDialog.querySelector('.app-info iframe').removeAttribute('src'); });
+    function renderProjectDetails(site) {
+      projectTabs.forEach((tab, index) => {
+        const section = tab.dataset.section;
+        const content = projectChapter?.[section] ?? site.details?.[section];
+        const panel = projectPanels[index];
+        if (Array.isArray(content) && content.length) {
+          const gallery = document.createElement('div');
+          gallery.className = 'project-gallery';
+          for (const [title, source] of content) {
+            const figure = document.createElement('figure');
+            figure.className = 'project-asset';
+            const img = document.createElement('img');
+            img.alt = title + '参考图';
+            img.loading = 'lazy';
+            img.src = source;
+            const caption = document.createElement('figcaption');
+            caption.textContent = title;
+            figure.append(imageTrigger(img), caption);
+            gallery.append(figure);
+          }
+          panel.replaceChildren(gallery);
+        } else {
+          const message = document.createElement('p');
+          message.className = content ? 'project-description' : 'project-empty';
+          message.textContent = content || '待补充';
+          panel.replaceChildren(message);
+        }
+      });
+    }
+
+    projectTabList.addEventListener('click', event => {
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) selectProjectTab(tab);
+    });
+    projectTabList.addEventListener('keydown', event => {
+      const visibleTabs = projectTabs.filter(tab => !tab.hidden);
+      const current = visibleTabs.indexOf(event.target);
+      if (current < 0) return;
+      const last = visibleTabs.length - 1;
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft': next = (current + last) % visibleTabs.length; break;
+        case 'ArrowRight': next = (current + 1) % visibleTabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = last; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectProjectTab(visibleTabs[next]);
+      visibleTabs[next].focus();
+    });
+
+    function openProject(site) {
+      if (phase !== 'ready' || !site || view === 'about' || projectDialog.open) return;
+      clearChoice();
+      projectSite = site;
+      const hasArtwork = Boolean(site.artwork?.length);
+      projectTitle.textContent = site.title;
+      const { label, types, focus } = galleries[view].categories[site.category];
+      const designPlaceholder = view === 'design' && site.placeholder;
+      projectKind.textContent = designPlaceholder ? '作品待补充' : label;
+      projectKind.hidden = projectKind.textContent === site.title;
+      projectDialog.dataset.world = site.world;
+      projectDialog.classList.toggle('is-portrait', site.mediaRatio < 1 && !site.artworkGrid);
+      projectDialog.classList.toggle('is-placeholder', Boolean(site.placeholder));
+      projectDialog.classList.toggle('has-artwork', hasArtwork);
+      projectDialog.style.setProperty('--project-ratio', site.mediaRatio);
+      projectMedia.hidden = !site.placeholder;
+      const appInfo = $('.app-info', projectDialog);
+      projectDialog.classList.toggle('is-app', Boolean(site.appUrl));
+      appInfo.hidden = !site.appUrl;
+      if (site.appUrl) {
+        $('a', appInfo).href = site.appUrl;
+        $('iframe', appInfo).src = site.appUrl;
+      }
+      projectArtwork.hidden = !hasArtwork || Boolean(site.appUrl);
+      projectArtwork.classList.toggle('is-grid', Boolean(site.artworkGrid));
+      projectArtwork.replaceChildren(...(site.artwork ?? []).map(([description, source, format], index) => {
+        const image = document.createElement('img');
+        if (format === 'banner') image.classList.add('poster-banner');
+        image.alt = description;
+        image.loading = index === 0 ? 'eager' : 'lazy';
+        image.decoding = 'async';
+        image.src = source;
+        return imageTrigger(image);
+      }));
+      renderProjectChapters(site);
+      selectProjectTab(projectTabs[0]);
+      for (const tab of projectTabs) tab.hidden = Boolean(site.details?.introOnly) && tab.dataset.section !== 'intro';
+      projectTabList.hidden = Boolean(designPlaceholder) || hasArtwork;
+      projectPanels[0].hidden = projectTabList.hidden;
+      placeholderDetails.hidden = !designPlaceholder;
+      if (designPlaceholder) {
+        const typesLine = $('.project-design-types', placeholderDetails);
+        const focusLine = $('.project-design-focus', placeholderDetails);
+        typesLine.textContent = types ?? '';
+        focusLine.textContent = focus ?? '';
+        focusLine.hidden = !focus;
+      }
+      projectDialog.showModal();
+      projectDialog.scrollTop = 0;
+      syncSceneVideos();
+    }
+
+    $('.project-close').addEventListener('click', () => projectDialog.close());
+    projectDialog.addEventListener('click', event => {
+      if (event.target === projectDialog) projectDialog.close();
+    });
+    projectDialog.addEventListener('close', () => {
+      if (projectDialog.open) return;
+      renderProjectPlayback();
+      projectSite = undefined;
+      projectChapter = undefined;
+      syncSceneVideos();
+    });
+
+    for (const panel of [home, about]) {
+      setPoster($('.scene img', panel), imageProxy(seaImage, 2048), seaImage);
+      prepareVideo($('.scene video', panel));
+    }
+
+    const cards = Array.from({ length: ringSlots }, () => {
+      const button = document.createElement('button');
+      button.className = 'ring-card';
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.tabIndex = -1;
+      button.innerHTML = '<span class="tilt"><span class="card-frame"></span><span class="face"><img alt="" draggable="false"><span class="chip" aria-hidden="true"></span><span class="card-label" aria-hidden="true"><span class="card-kind"></span><span class="card-title"></span><span class="card-open">+</span></span><span class="shade"></span></span></span>';
+      ring.append(button);
+      const card = {
+        button, tilt: $('.tilt', button), image: $('img', button), chip: $('.chip', button),
+        label: $('.card-kind', button), title: $('.card-title', button), siteIndex: -1,
+        x: spring(0, 180, 24), y: spring(0, 180, 24), z: spring(0, 180, 24), shown: false,
+      };
+      button.addEventListener('click', () => openProject(galleryProjects[card.siteIndex]));
+      return card;
+    });
+
+    // The video slots match their landing positions. Fill the rest of the opening
+    // circle with the design cards spaced evenly among empty positions.
+    const introDeck = Array(ringSlots).fill(galleryProjects.length - 1);
+    const firstVideoSlot = Math.floor((videoWorks.length - 1) / 2);
+    videoWorks.forEach((index, position) => {
+      introDeck[mod(firstVideoSlot - position, ringSlots)] = index;
+    });
+    const emptyIntroSlots = introDeck.flatMap((index, slot) => galleryProjects[index] === introPlaceholder ? [slot] : []);
+    designWorks.forEach((index, position) => {
+      const slot = emptyIntroSlots[Math.floor(position * emptyIntroSlots.length / designWorks.length)];
+      introDeck[slot] = index;
+    });
+
+    const videoCardWidth = 160 * 16 / 9;
+    function assignCard(card, siteIndex) {
+      if (card.siteIndex === siteIndex) return;
+      const site = galleryProjects[siteIndex];
+      card.siteIndex = siteIndex;
+      card.button.setAttribute('aria-label', `预览作品：${site.title}`);
+      card.button.dataset.world = site.world;
+      card.button.dataset.category = site.category;
+      card.button.classList.toggle('is-portrait', site.mediaRatio < 1 && (videoWorks.includes(siteIndex) || (!site.details?.playerPoster && !site.cover)));
+      card.button.classList.toggle('is-placeholder', !site.poster);
+      card.button.style.setProperty('--width', `${videoWorks.includes(siteIndex) ? videoCardWidth : 160 * site.ratio}px`);
+      const designCategory = designCategories[site.category];
+      card.chip.textContent = !site.poster ? site.title : designCategory?.label ?? 'No. ' + pad(videoWorks.indexOf(siteIndex) + 1);
+      card.chip.hidden = !card.chip.textContent;
+      card.label.hidden = Boolean(site.placeholder);
+      card.label.textContent = site.placeholder ? '' : designCategory?.label ?? videoCategories[site.category].label;
+      card.title.textContent = site.title;
+      card.image.hidden = !site.poster;
+      if (site.poster) setPoster(card.image, site.poster, site.source);
+    }
+
+    function preloadPosters() {
+      for (const site of openingCovers) {
+        const img = new Image();
+        const settled = () => { postersLoaded++; };
+        img.onload = settled;
+        img.onerror = () => {
+          img.onerror = settled;
+          img.src = site.source;
+        };
+        img.src = site.poster;
+      }
+    }
+
+    const rotation = spring(0, 150, 27);
+    const parallaxX = spring(0, 40, 18);
+    const parallaxY = spring(0, 40, 18);
+    const parallaxLayers = all('[data-depth]');
+    const pointer = { x: -1, y: -1 };
+    let drag = null;
+    let draggedAt = -Infinity;
+    let hoveredCard = null;
+    let autoSpeed = 1;
+    let frameNumber = 0;
+    let frameBox;
+
+    function measureFrame() {
+      if (!galleries[view]) return;
+      frameBox = frame.getBoundingClientRect();
+      frame.style.setProperty('--ft', `${-frameBox.top}px`);
+      frame.style.setProperty('--fr', `${frameBox.right - innerWidth}px`);
+      frame.style.setProperty('--fb', `${frameBox.bottom - innerHeight}px`);
+      frame.style.setProperty('--fl', `${-frameBox.left}px`);
+    }
+
+    function renderRing(seconds) {
+      const wallScale = innerWidth <= 820 ? .8 : innerHeight <= 760 ? .9 : 1.1;
+      const introTilt = -52;
+      const introRadius = 460;
+      const tilt = introTilt * (1 - expansion);
+      const roll = -14 * (1 - expansion);
+      const radius = introRadius + (1800 - introRadius) * expansion;
+      const anchor = -radius * Math.sin(rad(tilt)) + introRadius * Math.sin(rad(introTilt)) * (1 - expansion);
+      const perspective = 1000 - 240 * expansion;
+      const cardScale = phase === 'ready' ? .52 + 2.7 * expansion ** 2 : .41 + 1.78 * expansion ** 2;
+      const fit = Math.min(1.20, (innerWidth - 24) / 1120, .75 * innerHeight / 800) / wallScale;
+      const scale = wallScale * (fit + (1 - fit) * expansion);
+      const introOffset = (.48 * innerHeight - (frameBox.top + frameBox.height / 2)) * (1 - expansion);
+      lens.style.perspective = `${perspective * scale}px`;
+      lens.style.perspectiveOrigin = `50% calc(50% + ${introOffset}px)`;
+      ring.style.setProperty('--intro-offset', `${introOffset + anchor * scale}px`);
+      ring.style.setProperty('--intro-x', `${160 * Math.sin(rad(roll)) * scale}px`);
+      ring.style.setProperty('--intro-tilt', `${tilt}deg`);
+      ring.style.setProperty('--intro-roll', `${roll}deg`);
+      ring.style.setProperty('--intro-scale', scale);
+      ring.style.setProperty('--intro-sz', scale);
+
+      const complete = phase === 'ready';
+      const count = activeIndices.length;
+      const centers = [];
+      let cycleWidth = 0;
+      if (complete && view === 'video') {
+        for (let i = 0; i < count; i++) {
+          
+          const width = videoCardWidth * cardScale;
+          centers.push(cycleWidth + width / 2);
+          cycleWidth += width + 82;
+        }
+      }
+      const centerAt = n => centers[mod(n, count)] + Math.floor(n / count) * cycleWidth;
+      const middle = Math.floor((count - 1) / 2);
+      const cursor = middle + rotation.value / ringSpacing;
+      const base = Math.floor(cursor);
+      const offset = centers.length ? centerAt(base) + (cursor - base) * (centerAt(base + 1) - centerAt(base)) : 0;
+      const arcEdge = count * ringSpacing / 2;
+      const introTurn = -100 * (1 - formation);
+      const introOpacity = 1 - clamp((expansion - .18) / .48, 0, 1);
+      cards.forEach((card, slot) => {
+        const absoluteAngle = ringSpacing * slot + rotation.value + introTurn;
+        const angle = normalizeAngle(absoluteAngle);
+        const introExtra = !complete && !videoWorks.includes(introDeck[slot]);
+        if (!count || (complete && (angle < -arcEdge || angle >= arcEdge)) || (introExtra && introOpacity === 0)) {
+          card.shown = false;
+          card.button.hidden = true;
+          card.button.tabIndex = -1;
+          return;
+        }
+        // In the browsable gallery, recycle the visible arc as the user rotates it.
+        const serial = slot - Math.floor((absoluteAngle + 180) / 360) * ringSlots;
+        const siteIndex = complete
+          ? activeIndices[mod(Math.floor((count - 1) / 2) - serial, count)]
+          : introDeck[slot];
+        assignCard(card, siteIndex);
+        const site = galleryProjects[siteIndex];
+        card.button.classList.toggle('is-muted', Boolean(highlightedCategory && highlightedCategory !== site.category));
+        const sweep = mod(angle + 180, 360);
+        const fraction = sweep / 360;
+        const progress = clamp((formation - .7 * fraction) / .3, 0, 1);
+        const arrived = 1 - (1 - progress) ** 3;
+        const yaw = -180 + sweep * arrived;
+        const distance = radius - (1 - arrived) * fraction * 24;
+        const flatRow = complete && (view === 'video' || view === 'design');
+        const rowSpacing = 1050;
+        const x = centers.length ? centerAt(middle - serial) - offset : flatRow ? -angle / ringSpacing * rowSpacing : -Math.sin(rad(yaw)) * distance;
+        const z = flatRow ? -distance : -Math.cos(rad(yaw)) * distance;
+        const visible = z * Math.cos(rad(tilt)) < perspective - 70 && (!complete || Math.abs(angle) <= 96);
+        const galleryEdge = clamp((arcEdge - Math.abs(angle)) / (ringSpacing * .28), 0, 1);
+        const edgeFade = introExtra ? introOpacity : 1 - expansion * (1 - galleryEdge);
+        const opacity = Math.min(1, 2.5 * progress) * edgeFade;
+        card.shown = visible && opacity > 0;
+        card.button.hidden = !card.shown;
+        const projectedCenter = x * scale * perspective / (perspective - z);
+        const tabbable = complete && visible && Math.abs(projectedCenter) < frameBox.width / 2;
+        if (tabbable || card.button !== document.activeElement) card.button.tabIndex = tabbable ? 0 : -1;
+        if (!visible) return;
+        card.button.style.opacity = opacity;
+        card.button.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${flatRow ? 0 : yaw}deg) scale(${cardScale})`;
+        card.button.classList.toggle('flipped', z * Math.cos(rad(tilt)) > radius ** 2 / perspective);
+        const rx = stepSpring(card.x, seconds);
+        const ry = stepSpring(card.y, seconds);
+        const tz = stepSpring(card.z, seconds);
+        card.tilt.style.transform = `translateZ(${tz}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    }
+
+    function updateHoveredCard() {
+      const button = phase === 'ready' && !projectDialog.open && !drag && finePointer.matches && document.elementFromPoint(pointer.x, pointer.y)?.closest('.ring-card');
+      const next = button ? cards.find(card => card.button === button) : null;
+      if (hoveredCard && hoveredCard !== next) hoveredCard.x.target = hoveredCard.y.target = hoveredCard.z.target = 0;
+      hoveredCard = next;
+      if (!next || motion.matches) return;
+      const rect = next.button.getBoundingClientRect();
+      next.x.target = -20 * clamp((pointer.y - rect.top) / rect.height - .5, -.5, .5);
+      next.y.target = 24 * clamp((pointer.x - rect.left) / rect.width - .5, -.5, .5);
+      next.z.target = 45;
+    }
+
+    function syncSceneVideos() {
+      const activeScene = galleries[view] ? 'gallery' : view;
+      for (const [name, video] of Object.entries(sceneVideos)) {
+        setVideo(video, seaVideo, name === activeScene && !projectDialog.open && !document.hidden && !motion.matches);
+      }
+    }
+
+    const odometer = $('.odo-row');
+    const columns = Array.from({ length: 3 }, () => {
+      const column = document.createElement('span');
+      column.className = 'digit';
+      for (let digit = 0; digit < 10; digit++) {
+        const item = document.createElement('span');
+        item.textContent = digit;
+        column.append(item);
+      }
+      odometer.append(column);
+      return column;
+    });
+    const caption = 'LOADING PORTFOLIO';
+    const captionEl = $('.load-caption');
+    let countStart = introStart;
+    let countFrom = 0;
+    let countTarget = 0;
+    let countValue = 0;
+    let lastCount = -1;
+
+    function setCount(number) {
+      if (lastCount === number) return;
+      lastCount = number;
+      const digits = String(number).padStart(3, '0');
+      columns.forEach((column, index) => {
+        column.style.visibility = number < 10 ** (2 - index) && index !== 2 ? 'hidden' : 'visible';
+        column.style.transform = `translateY(${-100 * Number(digits[index])}%)`;
+      });
+    }
+
+    function updateLoader(now) {
+      const age = now - introStart;
+      formation = clamp(age / timings.formation, 0, 1);
+      captionEl.textContent = caption.slice(0, clamp(1 + Math.floor((age - 350) / 45), 0, caption.length));
+      const target = age >= timings.timeout || !openingCovers.length ? 100 : Math.round(postersLoaded / openingCovers.length * 100);
+      if (target !== countTarget) {
+        countStart = now;
+        countFrom = countValue;
+        countTarget = target;
+      }
+      countValue = countFrom + (countTarget - countFrom) * countEase(clamp((now - countStart) / 650, 0, 1));
+      setCount(Math.round(countValue));
+      if (age >= timings.formation + timings.ringHold && countTarget === 100 &&
+          (now - countStart >= 420 || age >= timings.timeout)) revealIntro(now);
+    }
+
+    let flyingAnimation;
+    function revealIntro(now) {
+      phase = 'expanding';
+      revealAt = now;
+      setCount(100);
+      loader.classList.add('fading');
+      frame.classList.remove('open');
+      root.classList.add('revealed');
+      loaderName.classList.add('flying');
+      const from = loaderName.getBoundingClientRect();
+      const target = $('.wm-first').getBoundingClientRect();
+      const ratio = parseFloat(getComputedStyle($('.wm-first')).fontSize) / parseFloat(getComputedStyle(loaderName).fontSize);
+      flyingAnimation = loaderName.animate([
+        { transform: 'translate(0,0) scale(1)' },
+        { transform: `translate(${target.left - from.left}px,${target.top - from.top}px) scale(${ratio})` },
+      ], { duration: 1300, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      flyingAnimation.onfinish = landWordmark;
+    }
+
+    function landWordmark() {
+      root.classList.remove('intro');
+      loaderName.remove();
+    }
+
+    function completeIntro(landOnAbout = true) {
+      phase = 'ready';
+      formation = expansion = 1;
+      root.classList.add('revealed', 'entered', 'motion-ready');
+      root.classList.remove('opening');
+      home.inert = false;
+      frame.classList.remove('open', 'entering');
+      wall.classList.add('interactive');
+      wall.removeAttribute('aria-hidden');
+      wall.style.removeProperty('opacity');
+      loader.remove();
+      landWordmark();
+      if (landOnAbout) {
+        if (location.hash) history.replaceState(history.state, '', '#design');
+        switchView('design');
+      }
+    }
+
+    function skipIntro(landOnAbout = true) {
+      if (phase === 'ready') return;
+      if (flyingAnimation) flyingAnimation.cancel();
+      root.classList.add('cut-intro');
+      completeIntro(landOnAbout);
+      if (galleries[view] && frameBox) renderRing(0);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('cut-intro')));
+    }
+
+    $('.skip').addEventListener('click', () => skipIntro());
+    document.addEventListener('keydown', event => {
+      if (phase !== 'ready' && (event.key === 'Escape' || event.key === 'Tab')) skipIntro();
+      if (event.key === 'Escape') clearChoice();
+    });
+
+    const preview = $('.preview');
+    const previewAnchor = $('.preview-anchor');
+    const previewMedia = $('.preview-media');
+    const previewKicker = $('.preview-kicker');
+    const previewBlurb = $('.preview-blurb');
+    const previewX = spring(0, 260, 28, .6);
+    const previewY = spring(0, 260, 28, .6);
+    let activeChoice;
+    let previewSides;
+
+    function movePreview(x, y, immediately = false) {
+      const { offsetWidth: width, offsetHeight: height } = preview;
+      const old = previewSides || {};
+      const right = x + 18 + width <= innerWidth - 12 + (old.right === true ? 12 : old.right === false ? -12 : 0);
+      const above = y - 22 - height >= 12 + (old.above === true ? -12 : old.above === false ? 12 : 0);
+      previewSides = { right, above };
+      preview.style.transformOrigin = `${right ? 'left' : 'right'} ${above ? 'bottom' : 'top'}`;
+      previewX.target = clamp(right ? x + 18 : x - width - 18, 12, innerWidth - width - 12);
+      previewY.target = clamp(above ? y - height - 22 : y + 22, 12, innerHeight - height - 12);
+      if (immediately) {
+        previewX.value = previewX.target;
+        previewY.value = previewY.target;
+        previewX.speed = previewY.speed = 0;
+      }
+    }
+
+    function activateChoice(link, x, y) {
+      if (!root.classList.contains('entered') || view !== link.dataset.go || projectDialog.open) return;
+      const initial = !activeChoice;
+      if (activeChoice !== link) {
+        activeChoice = link;
+        const category = link.dataset.category;
+        const { categories, works } = galleries[view];
+        const { label, types } = categories[category];
+        highlightedCategory = category;
+        const previewSite = works.map(index => galleryProjects[index]).find(site => site.category === category);
+        preview.dataset.world = previewSite?.world ?? 'learn';
+        preview.classList.toggle('is-placeholder', Boolean(previewSite?.placeholder));
+        previewMedia.hidden = !previewSite;
+        previewKicker.textContent = previewSite && previewSite.title !== label ? `${label} · ${previewSite.title}` : label;
+        previewBlurb.textContent = types;
+        previewMedia.style.removeProperty('background-image');
+        if (previewSite?.poster) {
+          previewMedia.style.backgroundImage = `url("${previewSite.poster}"), url("${previewSite.source}")`;
+        }
+      }
+      movePreview(x, y, initial);
+      preview.classList.add('visible');
+    }
+
+    function clearChoice() {
+      if (!activeChoice) return;
+      activeChoice = previewSides = undefined;
+      highlightedCategory = undefined;
+      preview.classList.remove('visible');
+    }
+
+    for (const link of [...videoLinks, ...designLinks].filter(link => link.dataset.category !== 'all')) {
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') activateChoice(link, event.clientX, event.clientY);
+      });
+      link.addEventListener('pointerleave', () => {
+        if (activeChoice === link && !link.matches(':focus-visible')) clearChoice();
+      });
+      link.addEventListener('focus', () => {
+        if (!link.matches(':focus-visible')) return;
+        const rect = link.getBoundingClientRect();
+        activateChoice(link, rect.left + rect.width / 2, rect.bottom);
+      });
+      link.addEventListener('blur', () => {
+        if (activeChoice === link) clearChoice();
+      });
+    }
+
+    window.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      parallaxX.target = 2 * event.clientX / innerWidth - 1;
+      parallaxY.target = 2 * event.clientY / innerHeight - 1;
+      if (activeChoice?.matches(':hover')) movePreview(pointer.x, pointer.y);
+    });
+    document.documentElement.addEventListener('pointerleave', () => {
+      pointer.x = pointer.y = -1;
+      parallaxX.target = parallaxY.target = 0;
+    });
+
+    const isInput = target => target instanceof Element && target.closest('input, textarea, select, [contenteditable]');
+    const major = (x, y) => Math.abs(x) > Math.abs(y) ? x : y;
+    window.addEventListener('wheel', event => {
+      if (!galleries[view] || !activeIndices.length || projectDialog.open || event.ctrlKey || event.metaKey || isInput(event.target)) return;
+      event.preventDefault();
+      if (phase !== 'ready') return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+      rotation.target += .5 * clamp(major(event.deltaX, event.deltaY) * unit, -480, 480);
+    }, { passive: false });
+
+    wall.addEventListener('pointerdown', event => {
+      if (phase !== 'ready' || drag || !event.isPrimary || event.button !== 0 || isInput(event.target)) return;
+      if (event.pointerType === 'touch' && event.target.closest('.ring-card')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: rotation.target, moved: false };
+    });
+    window.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      const offset = major(dx, dy);
+      if (!drag.moved && Math.abs(offset) <= 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        wall.classList.add('dragging');
+        wall.setPointerCapture(event.pointerId);
+      }
+      rotation.target = drag.start + .2 * offset;
+    });
+
+    function endDrag(event) {
+      if (event && event.pointerId !== drag?.id) return;
+      if (drag?.moved) draggedAt = performance.now();
+      drag = null;
+      wall.classList.remove('dragging');
+    }
+
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) window.addEventListener(name, endDrag);
+    wall.addEventListener('click', event => {
+      if (elapsedSince(draggedAt) < 50) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    function selectCategory(links, category) {
+      for (const link of links) {
+        if (link.dataset.category === category) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    function updateGallery(category) {
+      const { links, categories, works } = galleries[view];
+      activeIndices = category === 'all' ? works : works.filter(index => galleryProjects[index].category === category);
+      selectCategory(links, category);
+      const count = activeIndices.length;
+      const completedCount = activeIndices.filter(index => !galleryProjects[index].placeholder).length;
+      videoCount.textContent = view === 'design' && !completedCount ? '作品待补充' : `${completedCount} 件作品`;
+      videoEmpty.hidden = count > 0;
+      wall.hidden = count === 0;
+      videoInstructions.hidden = count === 0;
+      $('h2', videoEmpty).textContent = categories[category].label;
+    }
+
+    function switchView(next, category, push = false, opening = false, step) {
+      const gallery = galleries[next];
+      const defaultCategory = gallery ? 'all' : undefined;
+      const picked = gallery && Object.hasOwn(gallery.categories, category) ? category : defaultCategory;
+      const first = !view;
+      const changed = view !== next;
+      const categoryChanged = activeCategory !== picked;
+      const destination = next === 'video' || picked !== defaultCategory ? `#${next}/${picked}` : `#${next}`;
+      if (push && location.hash !== destination) history.pushState(null, '', destination);
+      clearChoice();
+      if (!changed && !categoryChanged) return;
+      if (projectDialog.open) projectDialog.close();
+      view = next;
+      activeCategory = picked;
+      endDrag();
+      if (changed) {
+        const section = gallery ? home : next === 'contact' ? document.getElementById('view-contact') : about;
+        for (const element of [home, about, document.getElementById('view-contact')]) {
+          element.hidden = element !== section;
+          element.classList.remove('view-fade', 'view-slide');
+        }
+        if (!first) {
+          // Both galleries occupy the same element. Restart its existing entrance fade.
+          void section.offsetWidth;
+          if (step) section.style.setProperty('--section-offset', step === 'down' ? '18px' : '-18px');
+          section.classList.add(step ? 'view-slide' : 'view-fade');
+        }
+        document.body.classList.toggle('on-home', Boolean(gallery));
+        home.inert = opening;
+        sectionNavigation.hidden = opening;
+        const currentFrame = gallery ? frame : section.querySelector('.world-frame');
+        if (sectionNavigation.parentElement !== currentFrame) currentFrame.append(sectionNavigation);
+        for (const link of sectionSteps) link.hidden = link.dataset.from !== next;
+        for (const link of all('.nav-links [data-go]')) {
+          if (link.dataset.go === (opening ? 'design' : next)) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        if (gallery) {
+          for (const mode of Object.values(galleries)) {
+            mode.heading.hidden = mode.filters.hidden = mode !== gallery;
+          }
+          home.setAttribute('aria-labelledby', gallery.heading.id);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      if (gallery) {
+        const previousCount = activeIndices.length;
+        updateGallery(picked);
+        const count = activeIndices.length;
+        if (count && count !== previousCount) {
+          const offset = count % 2 === 0 ? ringSpacing / 2 : 0;
+          rotation.target = Math.round((rotation.value - offset) / ringSpacing) * ringSpacing + offset;
+          if (motion.matches || phase !== 'ready') rotation.value = rotation.target;
+        }
+        measureFrame();
+      }
+      if (!opening && phase !== 'ready') skipIntro(false);
+      if (gallery && phase === 'ready' && frameBox) renderRing(0);
+      syncSceneVideos();
+      if (step && changed) (gallery?.heading ?? sectionHeading(next)).focus({ preventScroll: true });
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('[data-go]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      switchView(link.dataset.go, link.dataset.category, true, false, link.dataset.step);
+    });
+
+    let sectionSwipe;
+    let sectionSwipeAt = -Infinity;
+    sectionNavigation.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      sectionSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    sectionNavigation.addEventListener('pointercancel', () => { sectionSwipe = undefined; });
+    sectionNavigation.addEventListener('pointerup', event => {
+      if (event.pointerId !== sectionSwipe?.id) return;
+      const dx = event.clientX - sectionSwipe.x;
+      const dy = event.clientY - sectionSwipe.y;
+      sectionSwipe = undefined;
+      if (Math.abs(dy) < 35 || Math.abs(dy) <= Math.abs(dx)) return;
+      const direction = dy < 0 ? 'down' : 'up';
+      const link = sectionSteps.find(item => !item.hidden && item.dataset.step === direction);
+      if (!link) return;
+      sectionSwipeAt = performance.now();
+      switchView(link.dataset.go, link.dataset.category, true, false, direction);
+    });
+    sectionNavigation.addEventListener('click', event => {
+      if (event.detail && elapsedSince(sectionSwipeAt) < 350) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    function sectionHeading(page) { return page === 'contact' ? document.getElementById('contact-heading') : aboutHeading; }
+    function route() {
+      const [key, category] = location.hash.slice(1).split('/');
+      const aliases = { home: 'design', build: 'about' };
+      const page = Object.hasOwn(aliases, key) ? aliases[key] : key;
+      return [(page === 'contact' || Object.hasOwn(galleries, page)) ? page : 'about', category];
+    }
+
+    window.addEventListener('popstate', () => switchView(...route()));
+    window.addEventListener('hashchange', () => switchView(...route()));
+    window.addEventListener('resize', measureFrame);
+    new ResizeObserver(measureFrame).observe(frame);
+    document.fonts.ready.then(measureFrame);
+
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        skipIntro();
+        parallaxLayers.forEach(layer => {
+          layer.style.removeProperty('--px');
+          layer.style.removeProperty('--py');
+        });
+        for (const card of cards) card.x.target = card.y.target = card.z.target = 0;
+      }
+      syncSceneVideos();
+    });
+    document.addEventListener('visibilitychange', syncSceneVideos);
+
+    function animate(now) {
+      const seconds = clamp((now - lastFrame) / 1000, 0, .05);
+      const k = seconds / .01667;
+      lastFrame = now;
+      if (phase === 'loading') updateLoader(now);
+      if (phase === 'expanding') {
+        const age = now - revealAt;
+        expansion = expandEase(clamp(age / timings.expansion, 0, 1));
+        wall.style.opacity = String(1 - clamp((expansion - .46) / .54, 0, 1));
+        if (age >= 1000) loader.remove();
+        if (age >= 1050) root.classList.add('entered');
+        if (age >= timings.expansion) completeIntro();
+      }
+      if (galleries[view] && frameBox) {
+        if (++frameNumber % 3 === 0) updateHoveredCard();
+        autoSpeed += ((hoveredCard ? .2 : 1) - autoSpeed) * Math.min(1, .08 * k);
+        if (phase === 'ready' && activeIndices.length && !drag && !projectDialog.open && !wall.contains(document.activeElement) && !motion.matches && !document.hidden) {
+          rotation.target += .3 * autoSpeed * k;
+        }
+        stepSpring(rotation, seconds);
+        renderRing(seconds);
+      }
+      if (finePointer.matches && !motion.matches) {
+        const x = stepSpring(parallaxX, seconds);
+        const y = stepSpring(parallaxY, seconds);
+        for (const layer of parallaxLayers) {
+          layer.style.setProperty('--px', `${-x * layer.dataset.depth}px`);
+          layer.style.setProperty('--py', `${-.5 * y * layer.dataset.depth}px`);
+        }
+      }
+      if (activeChoice || preview.classList.contains('visible')) {
+        const maxX = Math.max(12, innerWidth - preview.offsetWidth - 12);
+        const maxY = Math.max(12, innerHeight - preview.offsetHeight - 12);
+        const x = clamp(stepSpring(previewX, seconds), 12, maxX);
+        const y = clamp(stepSpring(previewY, seconds), 12, maxY);
+        previewAnchor.style.transform = `translate3d(${x}px,${y}px,0)`;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    const playOpening = ['', '#home', '#video'].includes(location.hash);
+    if (playOpening) switchView('video', 'all', false, true);
+    else switchView(...route());
+    setCount(0);
+    if (phase === 'loading' && motion.matches) skipIntro();
+    if (phase === 'loading') preloadPosters();
+    let lastFrame = performance.now();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
